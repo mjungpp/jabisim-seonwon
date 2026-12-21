@@ -136,6 +136,20 @@ const About: React.FC = () => {
           </motion.div>
         </section>
 
+        {/* What Jabisim Seonwon is — short definition right below the banner */}
+        <section className="max-w-3xl mx-auto px-6 md:px-10 pt-16 md:pt-20 text-center">
+          <motion.div {...revealProps}>
+            <span aria-hidden="true" className="block w-10 h-px mx-auto mb-7 bg-[#CBB48A]" />
+            <p
+              className="font-serif text-lg md:text-[1.35rem] text-main-text leading-[1.85] tracking-tight"
+              style={{ textWrap: 'balance' }}
+            >
+              자비심선원은 구로자비부처님께서 내려주신 마음법을 배우고 실천하는 곳입니다.
+              부처님의 가르침을 바탕으로 내 마음을 이해하고, 나의 삶을 바르게 가꾸어가는 공부를 함께합니다.
+            </p>
+          </motion.div>
+        </section>
+
         {/* Two Perspectives — Matching Horizontal Architectural Band */}
         <section className="max-w-5xl mx-auto px-6 md:px-10 py-20 md:py-28">
           <motion.div {...revealProps} className="mb-14 md:mb-16">
