@@ -28,7 +28,7 @@ const Home: React.FC = () => {
               initial={shouldReduceMotion ? false : { scale: 1.05 }}
               animate={{ scale: 1 }}
               transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-              src={`${import.meta.env.BASE_URL}hero.jpeg`}
+              src={`${import.meta.env.BASE_URL}hero.webp`}
               alt="자비심선원 전경"
               referrerPolicy="no-referrer"
               onError={() => setHeroImageFailed(true)}

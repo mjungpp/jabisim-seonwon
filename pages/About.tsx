@@ -90,7 +90,7 @@ const About: React.FC = () => {
               initial={shouldReduceMotion ? false : { scale: 1.06 }}
               animate={{ scale: 1 }}
               transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-              src={`${import.meta.env.BASE_URL}info.jpeg`}
+              src={`${import.meta.env.BASE_URL}info.webp`}
               alt="자비심선원 소개 배경"
               referrerPolicy="no-referrer"
               onError={() => setHeroImageFailed(true)}
