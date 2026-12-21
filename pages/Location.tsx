@@ -128,7 +128,7 @@ const Location: React.FC = () => {
                 버스 이용 시
               </h2>
               <p className="text-[16px] text-main-text leading-[1.85]">
-                수청근린공원역 하차
+                수청근린공원 정류장 하차
                 <br />
                 <span className="text-main-textLight text-[15px] tabular-nums">
                   8 · 32 · 201 · H19
