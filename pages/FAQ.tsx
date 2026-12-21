@@ -111,6 +111,101 @@ const ALL_FAQ_DATA: FaqItem[] = [
     ),
   },
   {
+    id: 'visit-first-0',
+    category: 'visit',
+    question: '마음법을 처음 접하는데 참석할 수 있나요?',
+    answer: (
+      <p className="text-main-textLight">
+        네, 마음법을 처음 접하시는 분도 참석하실 수 있습니다. 별도의 사전 공부 없이 편안한 마음으로 방문해 주세요.
+      </p>
+    ),
+  },
+  {
+    id: 'visit-first-1',
+    category: 'visit',
+    question: '혼자 방문해도 괜찮나요?',
+    answer: (
+      <p className="text-main-textLight">
+        네, 혼자 방문하셔도 괜찮습니다. 처음 오시는 분도 편안하게 법회에 참여하실 수 있도록 스탭이 안내해 드립니다.
+      </p>
+    ),
+  },
+  {
+    id: 'visit-first-2',
+    category: 'visit',
+    question: '처음 방문할 때는 어떤 법회에 참석하면 좋을까요?',
+    answer: (
+      <div className="space-y-2 text-main-textLight">
+        <p>
+          처음 오시는 분께서는 심진 선생님께서 주관하시는{' '}
+          <strong className="text-main-text font-semibold">수요일·일요일 공부 대법회</strong>
+          에 참석하실 수 있습니다.
+        </p>
+        <p>
+          좌명 대선사님께서 주관하시는 초하루·지장재일 대법회는{' '}
+          <strong className="text-main-text font-semibold">공부 대법회에 2회 참석</strong>
+          하신 후 신청하실 수 있습니다.
+        </p>
+      </div>
+    ),
+  },
+  {
+    id: 'visit-first-3',
+    category: 'visit',
+    question: '법회 참석이 처음이라 무엇을 해야 할지 모르겠어요.',
+    answer: (
+      <p className="text-main-textLight">
+        처음 오시는 분께는 입구에서부터 입실 및 법회 참여 방법을 안내해 드립니다. 궁금하거나 도움이 필요한 부분이 있으시면 가까운 스탭에게 편하게 말씀해 주세요.
+      </p>
+    ),
+  },
+  {
+    id: 'visit-first-4',
+    category: 'visit',
+    question: '정성금은 어떻게 준비하면 되나요?',
+    answer: (
+      <div className="space-y-3 text-main-textLight">
+        <p>
+          정성금은 정해진 금액 없이 각자의 마음과 정성에 따라 올리시면 됩니다. 정성금 봉투를 미리 준비하지 못하신 경우에는 입구에서 받으실 수 있습니다.
+        </p>
+        <p>자세한 방법은 아래 정성금 안내를 참고해 주세요.</p>
+        <a
+          href="https://cafe.naver.com/chungseock53/638279"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 font-semibold text-main-pointDeep underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150"
+        >
+          <span>정성금 올리는 법 자세히 보기</span>
+          <ExternalLink size={14} aria-hidden="true" />
+        </a>
+      </div>
+    ),
+  },
+  {
+    id: 'visit-first-5',
+    category: 'visit',
+    question: '법회 시작 몇 분 전까지 도착하면 좋을까요?',
+    answer: (
+      <p className="text-main-textLight">
+        처음 방문하시는 분은 원활한 안내와 입실을 위해{' '}
+        <strong className="text-main-text font-semibold tabular-nums">법회 시작 10분 전</strong>
+        까지 도착해 주시기를 권장합니다. 입실 후에는 법회가 시작될 때까지 정근을 함께합니다.
+      </p>
+    ),
+  },
+  {
+    id: 'visit-first-6',
+    category: 'visit',
+    question: '법회 중에 필기를 해도 되나요?',
+    answer: (
+      <p className="text-main-textLight">
+        네, 법회 중 가르침을 필기하실 수 있습니다. 필요하신 경우 개인 노트와 필기구를 준비해 주세요.{' '}
+        <strong className="text-main-text font-semibold">사진 촬영, 녹음 및 녹화는 금지</strong>
+        됩니다.
+      </p>
+    ),
+  },
+  {
     id: 'visit-0',
     category: 'visit',
     question: '법회는 어떻게 신청하나요?',
@@ -153,25 +248,6 @@ const ALL_FAQ_DATA: FaqItem[] = [
           className="inline-flex items-center gap-1.5 font-semibold text-main-pointDeep underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150"
         >
           <span>법회 안내 일정 확인하기</span>
-          <ExternalLink size={14} aria-hidden="true" />
-        </a>
-      </div>
-    ),
-  },
-  {
-    id: 'visit-3',
-    category: 'visit',
-    question: '정성금은 어떻게 올리나요?',
-    answer: (
-      <div className="space-y-3 text-main-textLight">
-        <p>정성금 안내는 아래 링크를 참고해주세요.</p>
-        <a
-          href="https://cafe.naver.com/chungseock53/638279"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-main-pointDeep underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150"
-        >
-          <span>정성금 올리는 법 확인하기</span>
           <ExternalLink size={14} aria-hidden="true" />
         </a>
       </div>
