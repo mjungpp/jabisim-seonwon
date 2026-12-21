@@ -132,48 +132,36 @@ const Layout: React.FC = () => {
 
       {/* Footer */}
       <footer className="bg-[#F4EFE6]/65 border-t border-main-border">
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-14 md:py-16">
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10 pb-10 border-b border-main-border">
-            <div className="space-y-2.5">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-10 md:py-12">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+            <div className="space-y-1.5">
               <Link
                 to="/"
-                className="font-serif text-xl font-semibold text-main-text tracking-tight inline-block"
+                className="font-serif text-lg font-semibold text-main-text tracking-tight inline-block"
               >
                 자비심선원
               </Link>
-              <p className="text-sm text-[#786C65] leading-relaxed">
+              <p className="text-sm text-main-textLight leading-relaxed">
                 {CONTACT_INFO.address}
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-[#5C4F46]">
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className="hover:text-main-text transition-colors duration-150 whitespace-nowrap"
-                >
-                  {item.label}
-                </Link>
-              ))}
+            <div className="flex flex-col sm:items-end gap-2 text-xs text-main-textLight">
+              <a
+                href={CAFE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-main-text hover:text-main-pointDeep transition-colors duration-150 whitespace-nowrap"
+              >
+                <span>자비심선원 공식 네이버 카페</span>
+                <ExternalLink
+                  size={13}
+                  aria-hidden="true"
+                  className="text-main-pointDeep transition-transform duration-150 group-hover:translate-x-0.5"
+                />
+              </a>
+              <p>&copy; {new Date().getFullYear()} 자비심선원. All rights reserved.</p>
             </div>
-          </div>
-
-          <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#786C65]">
-            <p>&copy; {new Date().getFullYear()} 자비심선원. All rights reserved.</p>
-            <a
-              href={CAFE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-1.5 font-medium text-[#5C4F46] hover:text-main-text transition-colors duration-150 whitespace-nowrap"
-            >
-              <span>자비심선원 공식 네이버 카페</span>
-              <ExternalLink
-                size={13}
-                aria-hidden="true"
-                className="text-[#A89068] transition-transform duration-150 group-hover:translate-x-0.5"
-              />
-            </a>
           </div>
         </div>
       </footer>

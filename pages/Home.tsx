@@ -96,7 +96,7 @@ const Home: React.FC = () => {
               </h1>
             </div>
 
-            <p className="mt-5 text-[#8A796B] font-serif text-sm md:text-[17px] tracking-[0.34em] pl-[0.34em] font-medium">
+            <p className="mt-5 text-[#7E6642] font-serif text-sm md:text-[17px] tracking-[0.34em] pl-[0.34em] font-medium drop-shadow-[0_1px_6px_rgba(251,248,243,0.95)]">
               大人市父 仁王天
             </p>
           </motion.div>
@@ -170,23 +170,6 @@ const Home: React.FC = () => {
             </a>
           </div>
         </motion.div>
-      </section>
-
-      {/* Clean Separated Operational Strip */}
-      <section className="bg-main-bg border-t border-main-border">
-        <div className="max-w-5xl mx-auto px-6 md:px-10 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm text-main-textLight">
-          <p className="tabular-nums">
-            <span className="text-main-text font-medium mr-2">정기 법회</span>
-            매주 수요일 오후 7:30 / 일요일 오전 10:00
-          </p>
-          <Link
-            to="/first-visit"
-            className="inline-flex items-center gap-1.5 font-medium text-main-text hover:text-main-pointDeep transition-colors duration-150 whitespace-nowrap shrink-0"
-          >
-            <span>처음 오시는 분 안내</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </div>
       </section>
     </>
   )
