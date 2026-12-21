@@ -1,58 +1,73 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SeoHead from '../components/SeoHead'
-import { motion } from 'framer-motion'
-import { Compass, Heart, RefreshCw, Sun } from 'lucide-react'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { ArrowRight, Compass, Eye, Heart, Layers, RefreshCw } from 'lucide-react'
 
 const STORIES = [
   {
+    index: '01',
     title: '내 길을 막고 있는 것들',
     paragraphs: [
-      '돈, 사람, 사랑, 부모님, 자녀. 살다 보면 내가 가는 길을 막는 것들이 있습니다.',
-      '그런데 돈을 막고 있는 것이 나의 생각일 수도 있고, 부부 사이일 수도 있습니다.',
+      '살다 보면 뜻대로 풀리지 않는 일들을 마주하게 됩니다.',
+      '그 원인은 외부의 상황에 있을 수도 있고, 내가 가진 생각과 마음에 있을 수도 있습니다.',
     ],
     point: '눈에 보이는 문제와 진짜 원인은 다를 수 있습니다.',
+    icon: Eye,
   },
   {
+    index: '02',
     title: '보이는 것과 보이지 않는 것',
     paragraphs: [
       '우리는 눈에 보이는 물질의 세상에 살고 있습니다.',
-      '그러나 세상을 움직이는 것은 물질이 아니라 마음입니다.',
+      '우리의 삶에는 눈에 보이는 환경뿐만 아니라 생각과 마음도 영향을 미칩니다.',
       '마음법에서는 우리 삶을 이루는 보이지 않는 힘을 ‘기운’이라고 합니다.',
     ],
-    point: '기운은 억지로 없애는 것이 아니라, 새롭게 전환하는 것입니다.',
+    point: '기운이 바뀌면 삶도 바뀝니다.',
+    icon: Layers,
   },
 ]
 
 const STUDIES = [
   {
+    index: '01',
     title: '나를 이해하는 공부',
-    text: '내 마음을 들여다보고, 나의 생각과 감정이 어디에서 비롯되는지 알아갑니다.',
+    text: '내 마음을 들여다보며 생각과 감정이 어디에서 비롯되는지 알아갑니다.',
     icon: Compass,
   },
   {
+    index: '02',
     title: '나를 변화시키는 공부',
-    text: '생각의 전환을 통해 마음의 변화를 이루고, 새로운 삶을 만들어 갑니다.',
+    text: '익숙한 생각에서 벗어나 새로운 시선으로 바라보며, 삶의 변화를 만들어 갑니다.',
     icon: RefreshCw,
   },
   {
+    index: '03',
     title: '나를 사랑하는 공부',
-    text: '내 안의 모든 마음을 따뜻하게 안아주고, 이해하며 사랑하는 법을 배웁니다.',
+    text: '내 안의 감정과 기운을 따뜻하게 품어주며, 나 자신을 이해하고 사랑하는 법을 배웁니다.',
     icon: Heart,
   },
 ]
 
-const BODY = 'text-[17px] leading-[1.8] text-[#5C4F46]'
-const TITLE = 'text-2xl md:text-[28px] md:leading-snug font-serif font-bold text-main-text'
-
-// 법회 안내 페이지와 같은 등장 효과
-const reveal = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-}
-
 const About: React.FC = () => {
+  const [heroImageFailed, setHeroImageFailed] = useState(false)
+  const shouldReduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const progressScaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  })
+
+  const revealProps = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 18 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, margin: '-80px' },
+        transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const },
+      }
+
   return (
     <>
       <SeoHead
@@ -60,109 +75,214 @@ const About: React.FC = () => {
         description="마음법을 공부하는 이유는 현실에서 잘 사는 것, 인간답게 잘 사는 것입니다. 자비심선원은 부처님의 가르침을 중심에 두고 마음법을 배우는 곳입니다."
       />
 
-      {/* 첫 화면 배경 */}
-      <section className="relative w-full h-[60vh] min-h-[460px] md:min-h-[500px] flex items-center justify-center overflow-hidden">
-        <motion.img
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2, ease: 'easeOut' }}
-          src={`${import.meta.env.BASE_URL}info-web.jpeg`}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        {/* 글씨가 잘 보이도록 어둡게, 아래쪽은 본문 배경색으로 이어지게 */}
-        <div className="absolute inset-0 bg-[#2A1F1A]/45" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-main-bg" />
+      {/* Reading progress bar positioned right below the 80px sticky header */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progressScaleX, transformOrigin: '0% 50%' }}
+        className="fixed top-20 left-0 right-0 z-40 h-[2px] bg-[#A89068]/80 pointer-events-none"
+      />
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="relative px-6 text-center break-keep"
-        >
-          <span className="inline-block text-white/90 text-sm font-bold tracking-[0.3em] pl-[0.3em] mb-6 border-b border-white/30 pb-2">
-            소개
-          </span>
-          <h1 className="text-4xl md:text-6xl font-serif font-bold leading-tight md:leading-tight mb-6 text-white drop-shadow-lg">
-            현실에서 잘 사는 것,
-            <br />
-            <span className="text-[#E8DCC8]">인간답게 잘 사는 것.</span>
-          </h1>
-          <p className="text-lg md:text-xl font-medium text-white drop-shadow-lg">마음법을 공부하는 이유입니다.</p>
-        </motion.div>
-      </section>
+      <article className="bg-main-bg text-main-text font-sans break-keep">
+        {/* Hero Section */}
+        <section className="relative w-full h-[64vh] min-h-[480px] max-h-[680px] flex items-center justify-center overflow-hidden bg-[#3A2F2A]">
+          {!heroImageFailed ? (
+            <motion.img
+              initial={shouldReduceMotion ? false : { scale: 1.06 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+              src={`${import.meta.env.BASE_URL}info.jpeg`}
+              alt="자비심선원 소개 배경"
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImageFailed(true)}
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-br from-[#4D3F36] via-[#6B5A4C] to-[#A89068]"
+            />
+          )}
 
-      <div className="bg-main-bg pt-8 md:pt-12 pb-16 md:pb-24 break-keep">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
-            {/* 이어서 읽는 글이라 카드를 나누지 않고 한 장으로 묶는다 */}
-            <div className="bg-white rounded-2xl px-6 md:px-14 shadow-warm border border-main-border divide-y divide-main-border">
-              {STORIES.map((story) => (
-                <motion.section key={story.title} {...reveal} className="py-10 md:py-14">
-                  <h2 className={TITLE}>{story.title}</h2>
-                  <div className={`${BODY} mt-5 space-y-2`}>
-                    {story.paragraphs.map((text) => (
-                      <p key={text}>{text}</p>
-                    ))}
-                    <p className="font-bold text-main-text">{story.point}</p>
+          {/* Measured scrim preserving warm cloud tones while ensuring crisp headline contrast */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#2A1F18]/45 via-[#2A1F18]/35 to-[#2A1F18]/50"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-main-bg via-main-bg/60 to-transparent"
+          />
+
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 max-w-4xl mx-auto px-6 pb-8 text-center"
+          >
+            <p className="text-xs md:text-[13px] font-medium tracking-[0.28em] text-[#E8DCC8] mb-6">
+              자비심선원 소개
+            </p>
+            <h1
+              className="font-serif font-semibold text-white tracking-tight leading-[1.28]"
+              style={{ fontSize: 'clamp(2.1rem, 4.8vw, 3.65rem)', textWrap: 'balance' }}
+            >
+              현실에서 잘 사는 것,
+              <br />
+              <span className="text-[#F0E3CC]">인간답게 잘 사는 것.</span>
+            </h1>
+            <p className="mt-6 text-base md:text-lg font-normal text-white/90 tracking-tight">
+              마음법을 공부하는 이유입니다.
+            </p>
+          </motion.div>
+        </section>
+
+        {/* Two Perspectives — Matching Horizontal Architectural Band */}
+        <section className="max-w-5xl mx-auto px-6 md:px-10 py-20 md:py-28">
+          <motion.div {...revealProps} className="mb-14 md:mb-16">
+            <p className="text-xs font-medium tracking-[0.22em] text-[#A89068] mb-3">
+              마음법의 출발
+            </p>
+            <h2 className="font-serif font-semibold text-2xl md:text-[2.1rem] text-main-text tracking-tight leading-snug">
+              왜 마음법을 공부하는가
+            </h2>
+          </motion.div>
+
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-stretch">
+            {STORIES.map((story, idx) => (
+              <motion.li
+                key={story.index}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{
+                  duration: 0.6,
+                  delay: idx * 0.08,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="pt-7 border-t border-[#CBB48A]/65 flex flex-col"
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <span className="font-serif text-sm font-medium text-[#A89068] tracking-[0.16em] tabular-nums">
+                    {story.index}
+                  </span>
+                  <story.icon
+                    size={18}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                    className="text-[#A89068]"
+                  />
+                </div>
+                <h3 className="font-serif text-xl md:text-[22px] font-semibold text-main-text mb-4 leading-snug">
+                  {story.title}
+                </h3>
+                <p className="text-[15.5px] md:text-[16px] leading-[1.78] text-[#5C4F46] mb-7">
+                  {story.paragraphs.join(' ')}
+                </p>
+                <p className="mt-auto pt-5 border-t border-[#E6DFCF] font-serif text-[15.5px] md:text-[16.5px] font-semibold text-main-text leading-relaxed">
+                  {story.point}
+                </p>
+              </motion.li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Three Studies — Soft Linen Architectural Band */}
+        <section className="bg-[#F4EFE6]/75 border-y border-[#E6DFCF]">
+          <div className="max-w-5xl mx-auto px-6 md:px-10 py-20 md:py-28">
+            <motion.div {...revealProps} className="mb-14 md:mb-16">
+              <p className="text-xs font-medium tracking-[0.22em] text-[#A89068] mb-3">
+                세 가지 방향
+              </p>
+              <h2 className="font-serif font-semibold text-2xl md:text-[2.1rem] text-main-text tracking-tight leading-snug">
+                마음법은 이런 공부입니다
+              </h2>
+            </motion.div>
+
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+              {STUDIES.map((item, idx) => (
+                <motion.li
+                  key={item.index}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{
+                    duration: 0.6,
+                    delay: idx * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="pt-7 border-t border-[#CBB48A]/65 flex flex-col"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="font-serif text-sm font-medium text-[#A89068] tracking-[0.16em] tabular-nums">
+                      {item.index}
+                    </span>
+                    <item.icon
+                      size={18}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                      className="text-[#A89068]"
+                    />
                   </div>
-                </motion.section>
+                  <h3 className="font-serif text-xl font-semibold text-main-text mb-3.5 leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-[15px] md:text-[16px] leading-[1.85] text-[#5C4F46]">
+                    {item.text}
+                  </p>
+                </motion.li>
               ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Closing Folio — Matching Aligned Container */}
+        <section className="max-w-5xl mx-auto px-6 md:px-10 py-20 md:py-28">
+          <motion.div
+            {...revealProps}
+            className="pt-10 border-t border-[#CBB48A]/65 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10"
+          >
+            <div className="max-w-xl">
+              <p className="text-xs font-medium tracking-[0.22em] text-[#A89068] mb-3">
+                함께하는 길
+              </p>
+              <h2
+                className="font-serif font-semibold text-2xl md:text-[2.1rem] text-main-text leading-[1.32] tracking-tight mb-5"
+                style={{ textWrap: 'balance' }}
+              >
+                지금 이 현실에서,{' '}
+                <span className="inline-block">내 삶의 주인공으로</span>
+              </h2>
+              <p className="text-[15.5px] md:text-[16.5px] text-[#5C4F46] leading-[1.85]">
+                <span className="inline-block">보이는 세계와 보이지 않는 세계를 이해하되,</span>{' '}
+                <span className="inline-block">그 중심에는 언제나 나의 삶이 있습니다.</span>
+                <br className="hidden sm:block" />{' '}
+                <span className="inline-block">마음법은 부처님의 가르침을 통해</span>{' '}
+                <span className="inline-block">내 삶을 바르게 가꾸어가는 공부입니다.</span>
+              </p>
             </div>
 
-            {/* 공부 3가지 */}
-            <motion.section {...reveal} className="py-14 md:py-20">
-              <h2 className={`${TITLE} text-center`}>마음법은 이런 공부입니다</h2>
-              <ul className="mt-7 md:mt-9 grid md:grid-cols-3 gap-4 md:gap-5">
-                {STUDIES.map((item) => (
-                  <li
-                    key={item.title}
-                    className="bg-white rounded-2xl p-6 md:p-7 shadow-warm hover:shadow-gold transition-shadow duration-300 border border-main-border"
-                  >
-                    <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-main-section text-main-pointDeep">
-                      <item.icon size={22} aria-hidden="true" />
-                    </div>
-                    <h3 className="mt-4 text-lg font-bold text-main-text">{item.title}</h3>
-                    <p className={`${BODY} mt-2`}>{item.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </motion.section>
-
-            {/* 맺음 */}
-            <div className="bg-main-section border border-main-border rounded-2xl p-6 md:p-8 text-center">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border border-main-border text-main-pointDeep mb-4">
-                <Sun size={22} aria-hidden="true" />
-              </div>
-              <h2 className="text-xl font-bold text-main-text mb-3">
-                지금 이 현실에서, <span className="inline-block">내 삶의 주인공으로</span>
-              </h2>
-              <p className="text-main-textLight leading-relaxed mb-6">
-                <span className="inline-block">보이지 않는 세계에만 빠지는 것도,</span>{' '}
-                <span className="inline-block">눈에 보이는 것만 전부라고 여기는 것도</span>{' '}
-                <span className="inline-block">바른 길은 아닙니다.</span>
-                <br />
-                <span className="inline-block">마음법은 부처님의 가르침을 중심에 두고</span>{' '}
-                <span className="inline-block">내 삶을 살아가는 공부입니다.</span>
-              </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-3">
-                <Link
-                  to="/first-visit"
-                  className="inline-flex items-center justify-center rounded-xl border border-main-border bg-white px-5 py-3 font-semibold text-main-text hover:bg-main-bgAlt transition"
-                >
-                  처음 오시는 분 안내
-                </Link>
-                <Link
-                  to="/program"
-                  className="inline-flex items-center justify-center rounded-xl px-5 py-3 font-semibold bg-main-button text-main-text hover:bg-main-buttonHover transition"
-                >
-                  법회 안내 보기
-                </Link>
-              </div>
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <Link
+                to="/program"
+                className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-2.5 rounded-lg bg-main-button text-main-text text-sm font-semibold hover:bg-main-buttonHover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep focus-visible:ring-offset-2 focus-visible:ring-offset-main-bg transition-colors duration-150 whitespace-nowrap shrink-0"
+              >
+                <span>법회 안내 보기</span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-150 group-hover:translate-x-0.5"
+                />
+              </Link>
+              <Link
+                to="/first-visit"
+                className="inline-flex items-center justify-center min-h-[46px] px-7 py-2.5 rounded-lg border border-[#D8CEBC] bg-transparent text-main-text text-sm font-medium hover:bg-[#F4EFE6] hover:border-[#CBB48A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A89068] focus-visible:ring-offset-2 focus-visible:ring-offset-main-bg transition-colors duration-150 whitespace-nowrap shrink-0"
+              >
+                처음 오시는 분 안내
+              </Link>
             </div>
           </motion.div>
-        </div>
-      </div>
+        </section>
+      </article>
     </>
   )
 }
