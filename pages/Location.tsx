@@ -3,6 +3,7 @@ import SeoHead from '../components/SeoHead'
 import { CONTACT_INFO } from '../constants'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Check, Copy, ExternalLink } from 'lucide-react'
+import KakaoRoughMap from '../components/KakaoRoughMap'
 
 const Location: React.FC = () => {
   const [isCopied, setIsCopied] = useState(false)
@@ -99,6 +100,11 @@ const Location: React.FC = () => {
           </div>
         </section>
 
+        {/* Rough map (Kakao) */}
+        <section className="max-w-5xl mx-auto px-6 md:px-10 pt-12 md:pt-16">
+          <KakaoRoughMap />
+        </section>
+
         {/* Transport Directory */}
         <section className="max-w-5xl mx-auto px-6 md:px-10 py-16 md:py-24">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-14">
@@ -128,7 +134,7 @@ const Location: React.FC = () => {
                 버스 이용 시
               </h2>
               <p className="text-[16px] text-main-text leading-[1.85]">
-                수청근린공원 정류장 하차
+                수청근린공원·현충탑 정류장 하차
                 <br />
                 <span className="text-main-textLight text-[15px] tabular-nums">
                   8 · 32 · 201 · H19
