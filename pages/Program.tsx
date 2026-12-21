@@ -34,7 +34,8 @@ const DHARMA_TYPES = [
     lead: '좌명 대선사님 주관',
     description:
       '좌명 대선사님께서 주관하시는 정화 축원 법회입니다. 새로운 달을 맞이하며 마음과 기운을 정리하고, 한 달의 평안과 좋은 흐름을 발원하는 시간입니다.',
-    time: '기본 일정: 일요일 오전 10:00 (월간 일정표 기준)',
+    time: '일요일 오전 10:00',
+    timeNote: '월간 일정표 기준',
   },
   {
     index: '04',
@@ -44,7 +45,8 @@ const DHARMA_TYPES = [
     lead: '좌명 대선사님 주관',
     description:
       '좌명 대선사님께서 주관하시는 정화 축원 법회입니다. 지장보살님께 발원하며, 조상님을 위한 마음을 함께 올리는 뜻깊은 법회입니다.',
-    time: '기본 일정: 일요일 오전 10:00 (월간 일정표 기준)',
+    time: '일요일 오전 10:00',
+    timeNote: '월간 일정표 기준',
   },
 ]
 
@@ -166,9 +168,14 @@ const Program: React.FC = () => {
 
                 {/* Schedule Time */}
                 <div className="md:col-span-3 md:text-right pt-1">
-                  <p className="text-sm font-medium text-main-text tabular-nums leading-relaxed">
+                  <p className="text-sm font-medium text-main-text tabular-nums leading-relaxed whitespace-nowrap">
                     {item.time}
                   </p>
+                  {'timeNote' in item && (
+                    <p className="mt-0.5 text-[13px] text-main-textLight whitespace-nowrap">
+                      {item.timeNote}
+                    </p>
+                  )}
                 </div>
               </motion.li>
             ))}

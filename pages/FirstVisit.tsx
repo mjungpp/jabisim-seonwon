@@ -45,7 +45,7 @@ const FirstVisit: React.FC = () => {
               방문 전 확인사항
             </h1>
             <p className="text-[16px] md:text-[17px] text-main-textLight leading-relaxed max-w-[54ch]">
-              편안한 방문을 위해 미리 확인해 주세요.
+              자비심선원에 처음 방문하시는 분들을 위해 법회 참여 방법과 방문에 필요한 사항을 안내해 드립니다.
             </p>
           </motion.div>
         </header>
