@@ -20,7 +20,7 @@ const Home: React.FC = () => {
       />
 
       {/* Luminous Warm Ivory Editorial Hero */}
-      <section className="relative w-full min-h-[calc(100vh-80px)] md:min-h-[680px] flex flex-col justify-between overflow-hidden bg-main-bg">
+      <section className="relative w-full flex-1 min-h-[600px] md:min-h-[680px] flex flex-col justify-between overflow-hidden bg-main-bg">
         {/* Background photography with soft ivory wash matching original mood */}
         <div className="absolute inset-0 z-0">
           {!heroImageFailed ? (
@@ -41,14 +41,14 @@ const Home: React.FC = () => {
             />
           )}
 
-          {/* Balanced soft ivory mist for calm readability while keeping detail clear */}
+          {/* Balanced soft ivory mist reaching crisply to the footer border without a blank fade gap */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-main-bg/15"
+            className="absolute inset-0 bg-main-bg/10"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-main-bg/45 via-main-bg/10 to-main-bg/70"
+            className="absolute inset-0 bg-gradient-to-b from-main-bg/35 via-main-bg/10 to-main-bg/25"
           />
         </div>
 
@@ -107,7 +107,7 @@ const Home: React.FC = () => {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-10 pb-10 md:pb-12"
+          className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-10 pb-8 md:pb-10"
         >
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 md:gap-4">
             <Link

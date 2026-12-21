@@ -126,7 +126,7 @@ const Layout: React.FC = () => {
       </header>
 
       {/* Main Content */}
-      <main className="flex-grow w-full">
+      <main className="flex-grow w-full flex flex-col">
         <Outlet />
       </main>
 
