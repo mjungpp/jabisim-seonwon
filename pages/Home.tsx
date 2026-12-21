@@ -29,7 +29,7 @@ const Home: React.FC = () => {
               animate={{ scale: 1 }}
               transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
               src={`${import.meta.env.BASE_URL}hero.webp`}
-              alt="자비심선원 전경"
+              alt="구름 위 연꽃에 앉아 계신 세 분의 부처님"
               referrerPolicy="no-referrer"
               onError={() => setHeroImageFailed(true)}
               className="w-full h-full object-cover object-center opacity-[0.92]"
