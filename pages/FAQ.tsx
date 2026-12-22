@@ -32,11 +32,8 @@ const ALL_FAQ_DATA: FaqItem[] = [
     question: '마음법이란 무엇인가요?',
     answer: (
       <p className="text-main-textLight">
-        마음법은 보이는 결과를 바꾸기 이전에, 그 결과를 만들어내는{' '}
-        <strong className="text-main-text font-semibold">보이지 않는 구조</strong>
-        를 다루는 공부입니다. 내 삶을 움직이는{' '}
-        <strong className="text-main-text font-semibold">기운의 흐름</strong>을 알고, 그 방향을{' '}
-        <strong className="text-main-text font-semibold">전환하는 법</strong>을 배우는 가르침입니다.
+        마음법은 내 삶에 영향을 주는 보이지 않는 힘,{' '}
+        <strong className="text-main-text font-semibold">‘기운’</strong>을 이해하고 그 흐름을 바꾸어 가는 공부입니다.
       </p>
     ),
   },
@@ -59,8 +56,8 @@ const ALL_FAQ_DATA: FaqItem[] = [
     question: '마음법은 종교인가요?',
     answer: (
       <p className="text-main-textLight">
-        마음법은 단순히 불교를 공부하거나 믿는 것이 아닙니다. 우리의{' '}
-        <strong className="text-main-text font-semibold">‘진짜 성공과 행복’</strong>을 찾을 수 있도록 부처님께서 처음 내려주신 가르침(法)을 배우는 공부입니다.
+        마음법은 부처님의 가르침을 바탕으로 합니다. 다만 믿음에 머무르지 않고, 그 가르침을 내 삶에 적용해{' '}
+        <strong className="text-main-text font-semibold">진짜 성공과 행복</strong>을 찾아가는 공부입니다.
       </p>
     ),
   },
@@ -69,12 +66,10 @@ const ALL_FAQ_DATA: FaqItem[] = [
     category: 'mind',
     question: '자비심선원에서는 무엇을 배우나요?',
     answer: (
-      <div className="space-y-2 text-main-textLight">
-        <p>자신의 삶을 돌아보고, 기운의 방향을 점검하며, 흐름을 전환하는 법을 배웁니다.</p>
-        <p>
-          <strong className="text-main-text font-semibold">삶을 움직이는 근본</strong>을 바로 세우는 공부를 합니다.
-        </p>
-      </div>
+      <p className="text-main-textLight">
+        내 생각과 감정이 어디에서 비롯되는지 알아보고, 일상에서{' '}
+        <strong className="text-main-text font-semibold">마음을 잘 쓰는 방법</strong>을 배웁니다.
+      </p>
     ),
   },
   {
@@ -95,7 +90,7 @@ const ALL_FAQ_DATA: FaqItem[] = [
           </li>
         </ul>
         <p>
-          법회에 참석하여 기운을 정화하고, 가르침을 배우며, 이를 삶에 적용해 나가는 구조입니다.
+          법회에서 배운 가르침을 일상에서 하나씩 실천해 나갑니다.
         </p>
       </div>
     ),
@@ -117,7 +112,16 @@ const ALL_FAQ_DATA: FaqItem[] = [
     answer: (
       <div className="space-y-2 text-main-textLight">
         <p>
-          법회 신청글은 법회 이틀 전 오후 12시에 ‘법회신청’ 게시판에 올라옵니다. 신청서를 작성하시면 법회 신청이 완료됩니다.
+          법회 이틀 전 오후 12시에 네이버 카페{' '}
+          <a
+            href="https://cafe.naver.com/f-e/cafes/23067114/menus/197?viewType=L"
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-main-pointDeep underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150"
+          >
+            ‘법회신청’ 게시판
+          </a>
+          에 신청글이 올라옵니다. 글에 있는 신청서를 작성해 주시면 됩니다.
         </p>
         <p className="text-sm text-main-textLight/90">
           예: 일요일 대법회 신청글 → 금요일 오후 12시 업로드
@@ -135,7 +139,7 @@ const ALL_FAQ_DATA: FaqItem[] = [
         <strong className="text-main-text font-semibold tabular-nums">
           법회 전날 오후 9시 30분
         </strong>
-        에 마감됩니다. 신청을 못하신 분들은 당일 방문 후 말씀해주시면 입실하실 수 있도록 안내해드립니다.
+        에 마감됩니다. 신청을 놓치셨다면 당일 입구에서 말씀해 주세요. 입실을 도와드립니다.
       </p>
     ),
   },
@@ -163,15 +167,10 @@ const ALL_FAQ_DATA: FaqItem[] = [
     category: 'visit',
     question: '오프라인 법회 참석 연령 제한이 있나요?',
     answer: (
-      <div className="text-main-textLight">
-        <p>
-          성인을 위한 대중법회이므로 현재{' '}
-          <strong className="text-main-text font-semibold">
-            만 20세 이상만 참석 가능
-          </strong>
-          합니다.
-        </p>
-      </div>
+      <p className="text-main-textLight">
+        성인을 위한 법회로,{' '}
+        <strong className="text-main-text font-semibold">만 20세 이상</strong>부터 참석하실 수 있습니다.
+      </p>
     ),
   },
   {
@@ -184,7 +183,7 @@ const ALL_FAQ_DATA: FaqItem[] = [
         <ul className="list-disc pl-5 space-y-1.5 marker:text-main-pointDeep">
           <li>짧은 치마, 민소매, 몸이 드러나는 옷은 피해주세요.</li>
           <li>법회 중에는 모자와 선글라스 착용이 어렵습니다.</li>
-          <li>맨발은 불가합니다. (양말 착용 필수)</li>
+          <li>양말을 꼭 신어 주세요.</li>
         </ul>
       </div>
     ),
@@ -202,9 +201,8 @@ const ALL_FAQ_DATA: FaqItem[] = [
           법회 중 <strong className="text-main-text font-semibold">음식이나 음료 섭취</strong>는 어렵습니다.
         </li>
         <li>
-          대중법회이므로 법회 중 <strong className="text-main-text font-semibold">퇴실은 제한</strong>됩니다.
+          함께 듣는 자리이니 법회 중 <strong className="text-main-text font-semibold">퇴실</strong>은 삼가 주세요.
         </li>
-        <li>좌석은 자유롭게 착석하시면 됩니다.</li>
       </ul>
     ),
   },
