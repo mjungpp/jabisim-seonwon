@@ -36,6 +36,7 @@ const DHARMA_TYPES = [
       '좌명 대선사님께서 주관하시는 정화 축원 법회입니다. 새로운 달을 맞이하며 마음과 기운을 정리하고, 한 달의 평안과 좋은 흐름을 발원하는 시간입니다.',
     time: '일요일 오전 10:00',
     timeNote: '월간 일정표 기준',
+    eligibilityNote: '공부 대법회 2회 참석 후 신청 가능',
   },
   {
     index: '04',
@@ -47,6 +48,7 @@ const DHARMA_TYPES = [
       '좌명 대선사님께서 주관하시는 정화 축원 법회입니다. 지장보살님께 발원하며, 조상님을 위한 마음을 함께 올리는 뜻깊은 법회입니다.',
     time: '일요일 오전 10:00',
     timeNote: '월간 일정표 기준',
+    eligibilityNote: '공부 대법회 2회 참석 후 신청 가능',
   },
 ]
 
@@ -164,6 +166,11 @@ const Program: React.FC = () => {
                   <p className="text-[15.5px] text-main-textLight leading-[1.85] max-w-[54ch]">
                     {item.description}
                   </p>
+                  {'eligibilityNote' in item && (
+                    <p className="text-[13.5px] font-medium text-main-pointDeep pt-0.5">
+                      · {item.eligibilityNote}
+                    </p>
+                  )}
                 </div>
 
                 {/* Schedule Time */}
