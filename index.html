@@ -13,8 +13,9 @@
   </head>
   <body>
     <div id="root"></div>
-    <!-- 카카오맵 약도(오시는 길). document.write를 쓰는 로더라 동기로 불러와야 함 -->
-    <script charset="UTF-8" crossorigin="anonymous" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+    <!-- 카카오맵 약도(오시는 길). document.write를 쓰는 로더라 동기로 불러와야 함.
+         crossorigin 속성을 붙이면 CORS로 차단되어 약도가 사라지므로 추가하지 말 것 -->
+    <script charset="UTF-8" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
     <script type="module" src="./index.tsx"></script>
   </body>
 </html>
