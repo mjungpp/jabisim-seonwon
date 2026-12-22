@@ -6,8 +6,11 @@ import { CONTACT_INFO } from '../constants'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, ExternalLink, Plus } from 'lucide-react'
 
+// 네이버 카페 게시판: 185 = 법회 일정, 197 = 법회신청
 const SCHEDULE_URL =
-  'https://cafe.naver.com/chungseock53?iframe_url=/ArticleList.nhn%3Fsearch.clubid=23067114%26search.menuid=197%26search.boardtype=L'
+  'https://cafe.naver.com/f-e/cafes/23067114/menus/185?viewType=L'
+const APPLY_URL =
+  'https://cafe.naver.com/f-e/cafes/23067114/menus/197?viewType=L'
 const DONATION_URL = 'https://cafe.naver.com/chungseock53/638279'
 const KAKAO_URL = 'https://pf.kakao.com/_ZdxnHn/chat'
 
@@ -36,7 +39,7 @@ const DETAIL_ITEMS: DetailItem[] = [
             <dt className="text-main-text font-medium shrink-0 w-16">신청처</dt>
             <dd>
               <a
-                href={SCHEDULE_URL}
+                href={APPLY_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="text-main-pointDeep font-semibold underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150"
@@ -57,7 +60,9 @@ const DETAIL_ITEMS: DetailItem[] = [
     title: '정성금 안내',
     content: (
       <div className="space-y-2.5 text-main-textLight">
-        <p>법회 참석 시 정성금을 올립니다.</p>
+        <p>
+          정성금은 정해진 금액 없이 각자의 마음과 정성에 따라 올리시면 됩니다. 봉투를 미리 준비하지 못하신 경우에는 입구에서 받으실 수 있습니다.
+        </p>
         <a
           href={DONATION_URL}
           target="_blank"
@@ -130,8 +135,7 @@ const FirstVisit: React.FC = () => {
                 </dt>
                 <dd className="sm:col-span-10 text-[15px] md:text-[15.5px] text-main-text leading-relaxed tabular-nums">
                   <span>수요일 오후 7:30 / 일요일 오전 10:00 · 10분 전 도착</span>
-                  <span className="inline-flex items-center gap-1 ml-2 text-sm text-main-textLight">
-                    <span aria-hidden="true">(</span>
+                  <span className="inline-flex items-center sm:ml-2 text-sm">
                     <a
                       href={SCHEDULE_URL}
                       target="_blank"
@@ -141,7 +145,9 @@ const FirstVisit: React.FC = () => {
                       <span>월간 일정표 확인</span>
                       <ExternalLink size={12} aria-hidden="true" />
                     </a>
-                    <span aria-hidden="true">)</span>
+                  </span>
+                  <span className="block mt-1 text-sm text-main-textLight">
+                    초하루·지장재일 대법회는 공부 대법회 2회 참석 후 신청하실 수 있습니다.
                   </span>
                 </dd>
               </div>
@@ -181,7 +187,7 @@ const FirstVisit: React.FC = () => {
                 </dt>
                 <dd className="sm:col-span-10 text-[15px] md:text-[15.5px] text-main-text leading-relaxed">
                   <a
-                    href={SCHEDULE_URL}
+                    href={APPLY_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="text-main-pointDeep font-semibold underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150"

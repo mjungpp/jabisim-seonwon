@@ -147,7 +147,7 @@ const ALL_FAQ_DATA: FaqItem[] = [
       <div className="space-y-3 text-main-textLight">
         <p>월간 법회 일정은 아래 링크에서 확인하실 수 있습니다.</p>
         <a
-          href="https://cafe.naver.com/chungseock53?iframe_url=/ArticleList.nhn%3Fsearch.clubid=23067114%26search.menuid=197%26search.boardtype=L"
+          href="https://cafe.naver.com/f-e/cafes/23067114/menus/185?viewType=L"
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-1.5 font-semibold text-main-pointDeep underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150"
