@@ -88,7 +88,7 @@ const TOUR_STEPS: TourStep[] = [
     shortLabel: '법회 · 법당 내부',
     title: '법회에 함께해요',
     description:
-      '앞자리부터 편하게 앉아 주세요. 법문을 들으며 필기하실 수도 있습니다.',
+      '편한 자리에 앉아 법문을 들으시면 됩니다. 필기하셔도 괜찮습니다.',
     image: 'tour/main-hall.webp',
     alt: '자비심선원 법당 내부 좌석과 정성금함, 법상 미니어처 일러스트',
     hotspots: [
@@ -104,7 +104,7 @@ const TOUR_STEPS: TourStep[] = [
         id: 'seating',
         label: '법회 좌석',
         description:
-          '앞자리부터 편하게 앉아 법회가 시작될 때까지 정근을 함께합니다. 개인 노트와 필기구로 필기도 가능합니다.',
+          '편한 자리에 앉아 법회가 시작될 때까지 정근을 함께합니다. 필기하실 분은 개인 노트와 필기구를 준비해 주세요.',
         x: 34,
         y: 60,
       },
