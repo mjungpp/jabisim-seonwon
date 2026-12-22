@@ -1,5 +1,6 @@
 import React from 'react'
 import SeoHead from '../components/SeoHead'
+import TempleTour from '../components/TempleTour'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 
@@ -29,7 +30,7 @@ const FirstVisit: React.FC = () => {
 
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Editorial Page Header */}
-        <header className="max-w-5xl mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-12 md:pb-16 border-b border-main-border">
+        <header className="max-w-5xl mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-12 md:pb-16">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -42,13 +43,85 @@ const FirstVisit: React.FC = () => {
               className="font-serif font-semibold text-main-text tracking-tight leading-tight mb-4"
               style={{ fontSize: 'clamp(2rem, 4.2vw, 3rem)' }}
             >
-              방문 전 확인사항
+              처음 오시는 분들을 환영합니다.
             </h1>
             <p className="text-[16px] md:text-[17px] text-main-textLight leading-relaxed max-w-[54ch]">
-              자비심선원에 처음 방문하시는 분들을 위해 법회 참여 방법과 방문에 필요한 사항을 안내해 드립니다.
+              마음법을 처음 접하시는 분도, 혼자 방문하시는 분도 편안하게 함께하실 수 있습니다.
             </p>
           </motion.div>
         </header>
+
+        {/* Interactive Swipeable Virtual Temple Tour */}
+        <TempleTour />
+
+        {/* First-Visit Reassurance Section */}
+        <section className="w-full bg-main-section/70 border-y border-main-border">
+          <div className="max-w-5xl mx-auto px-6 md:px-10 py-14 md:py-20">
+            <motion.div {...revealProps}>
+              <h2 className="font-serif text-2xl md:text-[1.75rem] font-semibold text-main-text tracking-tight mb-10 md:mb-12">
+                첫 방문이 궁금하신가요?
+              </h2>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 md:gap-y-12">
+                <div className="border-t border-[#CBB48A]/65 pt-5">
+                  <span className="block font-serif text-xs font-medium text-main-pointDeep tracking-[0.18em] tabular-nums mb-2.5">
+                    01
+                  </span>
+                  <h3 className="font-serif text-[18px] font-semibold text-main-text leading-snug mb-3">
+                    마음법을 처음 접하는데 참석할 수 있나요?
+                  </h3>
+                  <p className="text-[15px] text-main-textLight leading-[1.8]">
+                    네, 마음법을 처음 접하시는 분도 참석하실 수 있습니다. 별도의 사전 공부 없이 편안한 마음으로 방문해 주세요.
+                  </p>
+                </div>
+
+                <div className="border-t border-[#CBB48A]/65 pt-5">
+                  <span className="block font-serif text-xs font-medium text-main-pointDeep tracking-[0.18em] tabular-nums mb-2.5">
+                    02
+                  </span>
+                  <h3 className="font-serif text-[18px] font-semibold text-main-text leading-snug mb-3">
+                    혼자 방문해도 괜찮나요?
+                  </h3>
+                  <p className="text-[15px] text-main-textLight leading-[1.8]">
+                    네, 혼자 방문하셔도 괜찮습니다. 처음 오시는 분도 편안하게 법회에 참여하실 수 있도록 스탭이 안내해 드립니다.
+                  </p>
+                </div>
+
+                <div className="border-t border-[#CBB48A]/65 pt-5">
+                  <span className="block font-serif text-xs font-medium text-main-pointDeep tracking-[0.18em] tabular-nums mb-2.5">
+                    03
+                  </span>
+                  <h3 className="font-serif text-[18px] font-semibold text-main-text leading-snug mb-3">
+                    처음 방문할 때는 어떤 법회에 참석하면 좋을까요?
+                  </h3>
+                  <p className="text-[15px] text-main-textLight leading-[1.8]">
+                    처음 오시는 분께서는 심진 선생님께서 주관하시는{' '}
+                    <strong className="font-semibold text-main-text">
+                      수요일·일요일 공부 대법회
+                    </strong>
+                    에 참석하실 수 있습니다. 좌명 대선사님께서 주관하시는 초하루·지장재일 대법회는{' '}
+                    <strong className="font-semibold text-main-text">
+                      공부 대법회에 2회 참석
+                    </strong>
+                    하신 후 신청하실 수 있습니다.
+                  </p>
+                </div>
+
+                <div className="border-t border-[#CBB48A]/65 pt-5">
+                  <span className="block font-serif text-xs font-medium text-main-pointDeep tracking-[0.18em] tabular-nums mb-2.5">
+                    04
+                  </span>
+                  <h3 className="font-serif text-[18px] font-semibold text-main-text leading-snug mb-3">
+                    법회 참석이 처음이라 무엇을 해야 할지 모르겠어요.
+                  </h3>
+                  <p className="text-[15px] text-main-textLight leading-[1.8]">
+                    처음 오시는 분께는 입구에서부터 입실 및 법회 참여 방법을 안내해 드립니다. 궁금하거나 도움이 필요한 부분이 있으시면 가까운 스탭에게 편하게 말씀해 주세요.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
 
         {/* Numbered Editorial Chapters */}
         <div className="max-w-5xl mx-auto px-6 md:px-10 divide-y divide-main-border">
@@ -128,7 +201,7 @@ const FirstVisit: React.FC = () => {
             </div>
           </motion.section>
 
-          {/* 02. 참여 자격 및 복장 */}
+          {/* 02. 참여 자격 및 방문 준비 */}
           <motion.section
             {...revealProps}
             className="py-14 md:py-20 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12"
@@ -138,11 +211,11 @@ const FirstVisit: React.FC = () => {
                 02
               </span>
               <h2 className="font-serif text-2xl font-semibold text-main-text leading-snug">
-                참여 자격 및 복장
+                참여 자격 및 방문 준비
               </h2>
             </div>
 
-            <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-10 md:gap-12">
+            <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10">
               <div className="space-y-2.5">
                 <h3 className="text-base font-semibold text-main-text">
                   참석 연령
@@ -158,7 +231,7 @@ const FirstVisit: React.FC = () => {
 
               <div className="space-y-3">
                 <h3 className="text-base font-semibold text-main-text">
-                  복장 규정
+                  복장 안내
                 </h3>
                 <p className="text-[15px] text-main-textLight leading-[1.85]">
                   공부를 하는 자리이므로{' '}
@@ -172,6 +245,37 @@ const FirstVisit: React.FC = () => {
                   <li>맨발 불가 (양말 착용)</li>
                   <li>모자/선글라스 미착용</li>
                 </ul>
+              </div>
+
+              <div className="space-y-2.5">
+                <h3 className="text-base font-semibold text-main-text">
+                  권장 도착 시간
+                </h3>
+                <p className="text-[15px] text-main-textLight leading-[1.85]">
+                  처음 방문하시는 분은 원활한 안내와 입실을 위해{' '}
+                  <strong className="font-semibold text-main-text tabular-nums">
+                    법회 시작 10분 전
+                  </strong>
+                  까지 도착해 주시기를 권장합니다.
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                <h3 className="text-base font-semibold text-main-text">
+                  정성금 준비 방법
+                </h3>
+                <p className="text-[15px] text-main-textLight leading-[1.85]">
+                  정성금은 정해진 금액 없이 각자의 마음과 정성에 따라 올리시면 됩니다. 봉투를 미리 준비하지 못하신 경우에는 입구에서 받으실 수 있습니다.
+                </p>
+                <a
+                  href={DONATION_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-main-pointDeep underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150"
+                >
+                  <span>정성금 올리는 법 자세히 보기</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
               </div>
             </div>
           </motion.section>
@@ -205,38 +309,34 @@ const FirstVisit: React.FC = () => {
 
                 <div className="space-y-2.5">
                   <h3 className="text-base font-semibold text-main-text">
-                    정성금 안내
+                    필기 가능 여부
                   </h3>
                   <p className="text-[15px] text-main-textLight leading-[1.85]">
-                    법회 참석 시{' '}
-                    <strong className="font-semibold text-main-text">
-                      정성금을 올립니다.
-                    </strong>
+                    법회 중 가르침을 필기하실 수 있습니다. 필요하신 경우 개인 노트와 필기구를 준비해 주세요.
                   </p>
-                  <a
-                    href={DONATION_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-main-pointDeep hover:text-main-text transition-colors duration-150"
-                  >
-                    <span>정성금 올리는 법 자세히 보기</span>
-                    <ExternalLink size={13} aria-hidden="true" />
-                  </a>
                 </div>
               </div>
 
               <div className="bg-main-section border-y border-main-border px-6 md:px-7 py-7">
                 <h3 className="font-serif text-[17px] font-semibold text-main-text pb-4 border-b border-main-point/60">
-                  법회 중 주의사항
+                  정근 · 입실 및 법회 중 주의사항
                 </h3>
 
                 <dl className="divide-y divide-main-border/80">
                   <div className="py-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
                     <dt className="text-sm font-semibold text-main-text sm:w-20 shrink-0">
+                      정근 · 입실
+                    </dt>
+                    <dd className="text-[15px] text-main-textLight leading-relaxed">
+                      입실 후 안내에 따라 자리에 앉아 법회가 시작될 때까지 정근을 함께합니다.
+                    </dd>
+                  </div>
+                  <div className="py-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                    <dt className="text-sm font-semibold text-main-text sm:w-20 shrink-0">
                       촬영 · 녹음
                     </dt>
                     <dd className="text-[15px] text-main-textLight leading-relaxed">
-                      법회 중 <strong className="font-semibold text-main-text">사진 촬영, 녹음, 녹화</strong>는 절대 불가합니다.
+                      법회 중 <strong className="font-semibold text-main-text">사진 촬영, 녹음, 녹화</strong>는 금지됩니다.
                     </dd>
                   </div>
                   <div className="py-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
@@ -247,20 +347,12 @@ const FirstVisit: React.FC = () => {
                       법당 내에서는 <strong className="font-semibold text-main-text">음식물 섭취</strong>가 어렵습니다.
                     </dd>
                   </div>
-                  <div className="py-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                  <div className="pt-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
                     <dt className="text-sm font-semibold text-main-text sm:w-20 shrink-0">
                       입실 · 이동
                     </dt>
                     <dd className="text-[15px] text-main-textLight leading-relaxed">
                       법회 시작 후에는 이동이 제한될 수 있으니 시간을 지켜주세요.
-                    </dd>
-                  </div>
-                  <div className="pt-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                    <dt className="text-sm font-semibold text-main-text sm:w-20 shrink-0">
-                      정근
-                    </dt>
-                    <dd className="text-[15px] text-main-textLight leading-relaxed">
-                      입실 시에는 안내에 따라 자리에 앉아 정근을 합니다.
                     </dd>
                   </div>
                 </dl>
@@ -280,7 +372,7 @@ const FirstVisit: React.FC = () => {
               더 궁금한 점이 있으신가요?
             </h2>
             <p className="text-[15px] text-main-textLight mb-8 leading-relaxed">
-              카카오톡 채널을 통해 문의해주시면 답변해 드립니다.
+              카카오톡 채널을 통해 문의해 주세요.
             </p>
             <a
               href={KAKAO_URL}

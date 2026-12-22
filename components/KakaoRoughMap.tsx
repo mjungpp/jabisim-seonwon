@@ -13,9 +13,36 @@ declare global {
     daum?: {
       roughmap?: {
         Lander?: new (options: Record<string, string>) => { render: () => void }
+        onDataLoad?: ((data: string) => void) & { __wrappedSafe?: boolean }
+        instances?: Record<string, { root?: HTMLElement | null }>
       }
     }
   }
+}
+
+const ensureSafeOnDataLoad = () => {
+  const roughmap = window.daum?.roughmap
+  const original = roughmap?.onDataLoad
+  if (!roughmap || !original || original.__wrappedSafe) return
+
+  const safeHandler = ((data: string) => {
+    const container = document.getElementById(
+      `daumRoughmapContainer${ROUGHMAP.timestamp}`
+    )
+    if (!container || !document.body.contains(container)) {
+      return
+    }
+    // Prevent duplicate maps if an earlier JSONP callback already rendered
+    container.innerHTML = ''
+    try {
+      original(data)
+    } catch {
+      // Ignore third-party cleanup race errors (e.g. already-removed JSONP script node)
+    }
+  }) as ((data: string) => void) & { __wrappedSafe?: boolean }
+
+  safeHandler.__wrappedSafe = true
+  roughmap.onDataLoad = safeHandler
 }
 
 const KakaoRoughMap: React.FC<{ className?: string }> = ({ className = '' }) => {
@@ -23,32 +50,56 @@ const KakaoRoughMap: React.FC<{ className?: string }> = ({ className = '' }) => 
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    const el = containerRef.current
-    const Lander = window.daum?.roughmap?.Lander
-    if (!el) return
-    if (!Lander) {
-      setFailed(true)
-      return
-    }
-    el.innerHTML = ''
-    const width = Math.round(el.parentElement?.clientWidth || el.clientWidth || 640)
-    const height = Math.round(Math.min(420, Math.max(260, width * 0.5)))
-    try {
-      new Lander({
-        timestamp: ROUGHMAP.timestamp,
-        key: ROUGHMAP.key,
-        mapWidth: String(width),
-        mapHeight: String(height),
-      }).render()
-    } catch {
-      setFailed(true)
+    let cancelled = false
+
+    // Defer by a macrotask so React StrictMode's mount -> unmount -> remount
+    // cancels the first pass and never initializes two Kakao roughmap instances.
+    const timer = window.setTimeout(() => {
+      if (cancelled) return
+
+      const el = containerRef.current
+      const Lander = window.daum?.roughmap?.Lander
+      if (!el || !document.body.contains(el)) return
+      if (!Lander) {
+        setFailed(true)
+        return
+      }
+
+      ensureSafeOnDataLoad()
+      el.innerHTML = ''
+
+      const width = Math.round(
+        el.parentElement?.clientWidth || el.clientWidth || 640
+      )
+      const height = Math.round(Math.min(420, Math.max(260, width * 0.5)))
+
+      try {
+        new Lander({
+          timestamp: ROUGHMAP.timestamp,
+          key: ROUGHMAP.key,
+          mapWidth: String(width),
+          mapHeight: String(height),
+        }).render()
+      } catch {
+        setFailed(true)
+      }
+    }, 0)
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+      if (containerRef.current) {
+        containerRef.current.innerHTML = ''
+      }
     }
   }, [])
 
   if (failed) return null
 
   return (
-    <div className={`overflow-hidden rounded-xl border border-main-border bg-main-bgAlt ${className}`}>
+    <div
+      className={`overflow-hidden rounded-xl border border-main-border bg-main-bgAlt ${className}`}
+    >
       <div
         ref={containerRef}
         id={`daumRoughmapContainer${ROUGHMAP.timestamp}`}
