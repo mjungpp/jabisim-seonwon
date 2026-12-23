@@ -80,7 +80,7 @@ const Program: React.FC = () => {
 
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Header & Interactive Filter Controls */}
-        <header className="max-w-5xl mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-12 border-b border-main-border">
+        <header className="max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 border-b border-main-border">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -140,7 +140,7 @@ const Program: React.FC = () => {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="py-10 md:py-14 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start"
+                className="py-8 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start"
               >
                 {/* Index & Unboxed Metadata */}
                 <div className="md:col-span-3 space-y-1.5">
@@ -190,8 +190,8 @@ const Program: React.FC = () => {
         </section>
 
         {/* Monthly Schedule Band */}
-        <section className="bg-main-section border-t border-main-border mt-8">
-          <div className="max-w-3xl mx-auto px-6 md:px-10 py-20 md:py-24 text-center">
+        <section className="bg-main-section border-t border-main-border mt-6">
+          <div className="max-w-3xl mx-auto px-6 md:px-10 py-16 md:py-20 text-center">
             <div
               aria-hidden="true"
               className="w-10 h-px bg-main-point mx-auto mb-8"

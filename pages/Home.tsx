@@ -1,11 +1,9 @@
 import React, { useState } from 'react'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SeoHead from '../components/SeoHead'
 import { SEO_DEFAULTS } from '../constants'
 import { motion, useReducedMotion } from 'framer-motion'
-
-const KAKAO_URL = 'https://pf.kakao.com/_ZdxnHn/chat'
 
 const Home: React.FC = () => {
   const [heroImageFailed, setHeroImageFailed] = useState(false)
@@ -20,7 +18,7 @@ const Home: React.FC = () => {
       />
 
       {/* Luminous Warm Ivory Editorial Hero */}
-      <section className="relative w-full min-h-[580px] sm:min-h-[620px] md:min-h-[calc(100svh-80px)] md:max-h-[860px] flex flex-col justify-between overflow-hidden bg-main-bg">
+      <section className="relative w-full flex-1 min-h-[580px] sm:min-h-[620px] md:min-h-[680px] flex flex-col justify-between overflow-hidden bg-main-bg">
         {/* Background photography with soft ivory wash matching original mood */}
         <div className="absolute inset-0 z-0">
           {!heroImageFailed ? (
@@ -41,7 +39,7 @@ const Home: React.FC = () => {
             />
           )}
 
-          {/* Balanced soft ivory mist reaching crisply to the section border without a blank fade gap */}
+          {/* Balanced soft ivory mist reaching crisply to the footer border without a blank fade gap */}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-main-bg/10"
@@ -112,7 +110,7 @@ const Home: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 md:gap-4">
             <Link
               to="/about"
-              className="group flex items-center justify-between px-6 py-5 rounded-xl bg-main-bg/90 backdrop-blur-md border border-main-border hover:border-main-point hover:bg-main-bg shadow-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep transition-all duration-150"
+              className="group flex items-center justify-between px-6 py-5 rounded-xl bg-main-bg/90 backdrop-blur-md border border-main-border hover:border-main-point hover:bg-main-bg hover:-translate-y-0.5 shadow-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep transition-all duration-150"
             >
               <div>
                 <span className="block text-[11px] font-medium tracking-[0.2em] text-main-pointDeep mb-1 tabular-nums">
@@ -130,12 +128,31 @@ const Home: React.FC = () => {
             </Link>
 
             <Link
-              to="/program"
-              className="group flex items-center justify-between px-6 py-5 rounded-xl bg-main-bg/90 backdrop-blur-md border border-main-border hover:border-main-point hover:bg-main-bg shadow-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep transition-all duration-150"
+              to="/first-visit"
+              className="group flex items-center justify-between px-6 py-5 rounded-xl bg-main-button/95 backdrop-blur-md border border-main-point/60 hover:bg-main-buttonHover hover:border-main-pointDeep hover:-translate-y-0.5 shadow-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep transition-all duration-150"
             >
               <div>
                 <span className="block text-[11px] font-medium tracking-[0.2em] text-main-pointDeep mb-1 tabular-nums">
                   02
+                </span>
+                <span className="font-serif text-[16px] md:text-[17px] font-semibold text-main-text whitespace-nowrap">
+                  처음 오시는 분
+                </span>
+              </div>
+              <ArrowRight
+                size={18}
+                aria-hidden="true"
+                className="text-main-pointDeep transition-transform duration-150 group-hover:translate-x-1"
+              />
+            </Link>
+
+            <Link
+              to="/program"
+              className="group flex items-center justify-between px-6 py-5 rounded-xl bg-main-bg/90 backdrop-blur-md border border-main-border hover:border-main-point hover:bg-main-bg hover:-translate-y-0.5 shadow-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep transition-all duration-150"
+            >
+              <div>
+                <span className="block text-[11px] font-medium tracking-[0.2em] text-main-pointDeep mb-1 tabular-nums">
+                  03
                 </span>
                 <span className="font-serif text-[16px] md:text-[17px] font-semibold text-main-text whitespace-nowrap">
                   법회 안내
@@ -147,67 +164,8 @@ const Home: React.FC = () => {
                 className="text-main-pointDeep transition-transform duration-150 group-hover:translate-x-1"
               />
             </Link>
-
-            <a
-              href={KAKAO_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex items-center justify-between px-6 py-5 rounded-xl bg-main-button/95 backdrop-blur-md border border-main-point/60 hover:bg-main-buttonHover hover:border-main-pointDeep shadow-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep transition-all duration-150"
-            >
-              <div>
-                <span className="block text-[11px] font-medium tracking-[0.2em] text-main-pointDeep mb-1 tabular-nums">
-                  03
-                </span>
-                <span className="font-serif text-[16px] md:text-[17px] font-semibold text-main-text whitespace-nowrap">
-                  카카오톡 문의하기
-                </span>
-              </div>
-              <ArrowUpRight
-                size={18}
-                aria-hidden="true"
-                className="text-main-text/75 group-hover:text-main-text transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
           </div>
         </motion.div>
-      </section>
-
-      {/* First-Time Visitor Welcome Band */}
-      <section className="w-full bg-main-bg border-t border-main-border">
-        <div className="max-w-5xl mx-auto px-6 md:px-10 py-16 md:py-24">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end">
-            <div className="md:col-span-8">
-              <p className="text-xs font-medium tracking-[0.18em] text-main-pointDeep mb-3">
-                함께하는 첫걸음
-              </p>
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-[2.1rem] font-semibold text-[#54433A] tracking-tight leading-[1.3] break-keep">
-                처음 오시는 분들을 환영합니다.
-              </h2>
-              <div className="mt-5 space-y-2 text-[15px] md:text-base text-main-textLight leading-[1.75] break-keep max-w-2xl">
-                <p>
-                  마음법을 처음 접하시는 분도, 혼자 방문하시는 분도 편안하게 함께하실 수 있습니다.
-                </p>
-                <p>
-                  법회 참여 방법부터 방문에 필요한 사항까지 친절하게 안내해 드립니다.
-                </p>
-              </div>
-            </div>
-
-            <div className="md:col-span-4 flex md:justify-end">
-              <Link
-                to="/first-visit"
-                className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3 rounded-lg bg-main-button hover:bg-main-buttonHover border border-main-point/50 hover:border-main-pointDeep text-main-text text-[15px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep focus-visible:ring-offset-2 focus-visible:ring-offset-main-bg whitespace-nowrap shrink-0"
-              >
-                <span>처음 오시는 분 안내</span>
-                <ArrowRight
-                  size={16}
-                  aria-hidden="true"
-                  className="text-main-pointDeep transition-transform duration-150 group-hover:translate-x-1"
-                />
-              </Link>
-            </div>
-          </div>
-        </div>
       </section>
     </>
   )

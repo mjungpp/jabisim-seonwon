@@ -301,7 +301,7 @@ const FAQ: React.FC = () => {
 
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Header & Interactive Filter */}
-        <header className="max-w-5xl mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-12 border-b border-main-border">
+        <header className="max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 border-b border-main-border">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -374,7 +374,7 @@ const FAQ: React.FC = () => {
 
         {/* Closing Guide Band */}
         <section className="bg-main-section border-t border-main-border">
-          <div className="max-w-3xl mx-auto px-6 md:px-10 py-20 md:py-24 text-center">
+          <div className="max-w-3xl mx-auto px-6 md:px-10 py-16 md:py-20 text-center">
             <div
               aria-hidden="true"
               className="w-10 h-px bg-main-point mx-auto mb-8"

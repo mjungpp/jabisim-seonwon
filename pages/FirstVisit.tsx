@@ -134,21 +134,21 @@ const FirstVisit: React.FC = () => {
                   언제
                 </dt>
                 <dd className="sm:col-span-10 text-[15px] md:text-[15.5px] text-main-text leading-relaxed tabular-nums">
-                  <span>수요일 오후 7:30 / 일요일 오전 10:00 · 10분 전 도착</span>
-                  <span className="inline-flex items-center sm:ml-2 text-sm">
+                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                    <span>수요일 오후 7:30 / 일요일 오전 10:00 · 10분 전 도착</span>
                     <a
                       href={SCHEDULE_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-0.5 text-main-pointDeep font-medium underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150"
+                      className="inline-flex items-center gap-0.5 text-sm text-main-pointDeep font-medium underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150 whitespace-nowrap"
                     >
                       <span>월간 일정표 확인</span>
                       <ExternalLink size={12} aria-hidden="true" />
                     </a>
-                  </span>
-                  <span className="block mt-1 text-sm text-main-textLight">
+                  </div>
+                  <p className="mt-1.5 text-sm text-main-textLight">
                     초하루·지장재일 대법회는 공부 대법회 2회 참석 후 신청하실 수 있습니다.
-                  </span>
+                  </p>
                 </dd>
               </div>
 
@@ -157,17 +157,19 @@ const FirstVisit: React.FC = () => {
                   어디
                 </dt>
                 <dd className="sm:col-span-10 text-[15px] md:text-[15.5px] text-main-text leading-relaxed">
-                  <span>오산대역 1번 출구에서 도보 10분</span>
-                  <span className="text-main-textLight text-sm ml-2">
-                    ({CONTACT_INFO.address})
-                  </span>
-                  <Link
-                    to="/location"
-                    className="inline-flex items-center gap-0.5 ml-2.5 text-sm text-main-pointDeep font-medium underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150 whitespace-nowrap"
-                  >
-                    <span>오시는 길</span>
-                    <ArrowRight size={12} aria-hidden="true" />
-                  </Link>
+                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                    <span>오산대역 1번 출구에서 도보 10분</span>
+                    <span className="text-main-textLight text-sm">
+                      ({CONTACT_INFO.address})
+                    </span>
+                    <Link
+                      to="/location"
+                      className="inline-flex items-center gap-0.5 text-sm text-main-pointDeep font-medium underline decoration-main-point/60 underline-offset-4 hover:text-main-text transition-colors duration-150 whitespace-nowrap"
+                    >
+                      <span>오시는 길</span>
+                      <ArrowRight size={12} aria-hidden="true" />
+                    </Link>
+                  </div>
                 </dd>
               </div>
 

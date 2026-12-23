@@ -28,7 +28,7 @@ const Location: React.FC = () => {
 
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Editorial Page Header */}
-        <header className="max-w-5xl mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-12 border-b border-main-border">
+        <header className="max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 border-b border-main-border">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -101,12 +101,12 @@ const Location: React.FC = () => {
         </section>
 
         {/* Rough map (Kakao) */}
-        <section className="max-w-5xl mx-auto px-6 md:px-10 pt-12 md:pt-16">
-          <KakaoRoughMap />
+        <section className="max-w-5xl mx-auto px-6 md:px-10 pt-10 md:pt-14">
+          <KakaoRoughMap className="shadow-warm" />
         </section>
 
         {/* Transport Directory */}
-        <section className="max-w-5xl mx-auto px-6 md:px-10 py-16 md:py-24">
+        <section className="max-w-5xl mx-auto px-6 md:px-10 py-14 md:py-20">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-14">
             {/* Subway */}
             <div className="pt-7 border-t border-main-border">

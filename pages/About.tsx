@@ -79,7 +79,7 @@ const About: React.FC = () => {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progressScaleX, transformOrigin: '0% 50%' }}
-        className="fixed top-20 left-0 right-0 z-40 h-[2px] bg-[#A89068]/80 pointer-events-none"
+        className="fixed top-16 md:top-20 left-0 right-0 z-40 h-[2px] bg-main-pointDeep/80 pointer-events-none"
       />
 
       <article className="bg-main-bg text-main-text font-sans break-keep">
@@ -151,9 +151,9 @@ const About: React.FC = () => {
         </section>
 
         {/* Two Perspectives — Matching Horizontal Architectural Band */}
-        <section className="max-w-5xl mx-auto px-6 md:px-10 py-20 md:py-28">
-          <motion.div {...revealProps} className="mb-14 md:mb-16">
-            <p className="text-xs font-medium tracking-[0.22em] text-[#A89068] mb-3">
+        <section className="max-w-5xl mx-auto px-6 md:px-10 py-14 md:py-24">
+          <motion.div {...revealProps} className="mb-10 md:mb-14">
+            <p className="text-xs font-medium tracking-[0.22em] text-main-pointDeep mb-3">
               마음법의 출발
             </p>
             <h2 className="font-serif font-semibold text-2xl md:text-[2.1rem] text-main-text tracking-tight leading-snug">
@@ -176,14 +176,14 @@ const About: React.FC = () => {
                 className="pt-7 border-t border-[#CBB48A]/65 flex flex-col"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <span className="font-serif text-sm font-medium text-[#A89068] tracking-[0.16em] tabular-nums">
+                  <span className="font-serif text-sm font-medium text-main-pointDeep tracking-[0.16em] tabular-nums">
                     {story.index}
                   </span>
                   <story.icon
                     size={18}
                     strokeWidth={1.6}
                     aria-hidden="true"
-                    className="text-[#A89068]"
+                    className="text-main-pointDeep"
                   />
                 </div>
                 <h3 className="font-serif text-xl md:text-[22px] font-semibold text-main-text mb-4 leading-snug">
@@ -202,9 +202,9 @@ const About: React.FC = () => {
 
         {/* Three Studies — Soft Linen Architectural Band */}
         <section className="bg-[#F4EFE6]/75 border-y border-[#E6DFCF]">
-          <div className="max-w-5xl mx-auto px-6 md:px-10 py-20 md:py-28">
-            <motion.div {...revealProps} className="mb-14 md:mb-16">
-              <p className="text-xs font-medium tracking-[0.22em] text-[#A89068] mb-3">
+          <div className="max-w-5xl mx-auto px-6 md:px-10 py-14 md:py-24">
+            <motion.div {...revealProps} className="mb-10 md:mb-14">
+              <p className="text-xs font-medium tracking-[0.22em] text-main-pointDeep mb-3">
                 세 가지 방향
               </p>
               <h2 className="font-serif font-semibold text-2xl md:text-[2.1rem] text-main-text tracking-tight leading-snug">
@@ -227,14 +227,14 @@ const About: React.FC = () => {
                   className="pt-7 border-t border-[#CBB48A]/65 flex flex-col"
                 >
                   <div className="flex items-center justify-between mb-6">
-                    <span className="font-serif text-sm font-medium text-[#A89068] tracking-[0.16em] tabular-nums">
+                    <span className="font-serif text-sm font-medium text-main-pointDeep tracking-[0.16em] tabular-nums">
                       {item.index}
                     </span>
                     <item.icon
                       size={18}
                       strokeWidth={1.6}
                       aria-hidden="true"
-                      className="text-[#A89068]"
+                      className="text-main-pointDeep"
                     />
                   </div>
                   <h3 className="font-serif text-xl font-semibold text-main-text mb-3.5 leading-snug">
@@ -250,13 +250,13 @@ const About: React.FC = () => {
         </section>
 
         {/* Closing Folio — Matching Aligned Container */}
-        <section className="max-w-5xl mx-auto px-6 md:px-10 py-20 md:py-28">
+        <section className="max-w-5xl mx-auto px-6 md:px-10 py-14 md:py-24">
           <motion.div
             {...revealProps}
             className="pt-10 border-t border-[#CBB48A]/65 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10"
           >
             <div className="max-w-xl">
-              <p className="text-xs font-medium tracking-[0.22em] text-[#A89068] mb-3">
+              <p className="text-xs font-medium tracking-[0.22em] text-main-pointDeep mb-3">
                 함께하는 길
               </p>
               <h2

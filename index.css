@@ -5,11 +5,16 @@
 body {
   background-color: #fbf8f3;
   color: #3a2f2a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
+
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
+
 /* Selection color */
 ::selection {
   background-color: #e8dcc8;

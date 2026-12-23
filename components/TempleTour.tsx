@@ -260,7 +260,7 @@ const TempleTour: React.FC = () => {
           className="rounded-2xl bg-main-bgAlt/60 border border-main-border overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep focus-visible:ring-offset-2 focus-visible:ring-offset-main-bg"
         >
           {/* Visual Viewport */}
-          <div className="relative w-full aspect-[16/9] bg-[#F7E5DA] overflow-hidden select-none">
+          <div className="relative w-full aspect-[16/9] bg-[#F7E5DA] overflow-hidden select-none ring-1 ring-inset ring-black/5">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={currentStep.step}
@@ -374,42 +374,55 @@ const TempleTour: React.FC = () => {
 
           {/* Interactive Hotspot Legend & Callout Strip */}
           <div className="border-t border-main-border bg-main-section/60 px-5 sm:px-7 py-3.5">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-main-textLight shrink-0">
-                <MapPin
-                  size={13}
-                  aria-hidden="true"
-                  className="text-main-pointDeep"
-                />
-                <span>공간 포인트</span>
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                {currentStep.hotspots.map((spot, idx) => {
-                  const isActive = activeHotspotId === spot.id
-                  return (
-                    <button
-                      key={spot.id}
-                      type="button"
-                      onClick={() =>
-                        setActiveHotspotId((prev) =>
-                          prev === spot.id ? null : spot.id
-                        )
-                      }
-                      aria-pressed={isActive}
-                      className={`inline-flex items-center gap-1.5 min-h-[32px] text-[13px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep rounded-sm ${
-                        isActive
-                          ? 'text-main-pointDeep font-semibold underline decoration-main-pointDeep underline-offset-4'
-                          : 'text-main-text hover:text-main-pointDeep'
-                      }`}
-                    >
-                      <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#54433A] text-[#FBF8F3] text-[10px] font-semibold tabular-nums">
-                        {idx + 1}
-                      </span>
-                      <span>{spot.label}</span>
-                    </button>
-                  )
-                })}
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-main-textLight shrink-0">
+                  <MapPin
+                    size={13}
+                    aria-hidden="true"
+                    className="text-main-pointDeep"
+                  />
+                  <span>공간 포인트</span>
+                </span>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                  {currentStep.hotspots.map((spot, idx) => {
+                    const isActive = activeHotspotId === spot.id
+                    return (
+                      <button
+                        key={spot.id}
+                        type="button"
+                        onClick={() =>
+                          setActiveHotspotId((prev) =>
+                            prev === spot.id ? null : spot.id
+                          )
+                        }
+                        aria-pressed={isActive}
+                        className={`inline-flex items-center gap-1.5 min-h-[32px] text-[13px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main-pointDeep rounded-sm ${
+                          isActive
+                            ? 'text-main-pointDeep font-semibold underline decoration-main-pointDeep underline-offset-4'
+                            : 'text-main-text hover:text-main-pointDeep'
+                        }`}
+                      >
+                        <span
+                          className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-semibold tabular-nums transition-colors duration-150 ${
+                            isActive
+                              ? 'bg-main-pointDeep text-[#FBF8F3]'
+                              : 'bg-[#54433A] text-[#FBF8F3]'
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span>{spot.label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
+              {!activeHotspot && (
+                <span className="text-[12px] text-main-textLight/80 hidden sm:inline">
+                  번호를 누르면 설명이 열립니다
+                </span>
+              )}
             </div>
 
             <AnimatePresence initial={false}>
@@ -445,8 +458,23 @@ const TempleTour: React.FC = () => {
             </AnimatePresence>
           </div>
 
+          {/* Hairline Step Progress Bar */}
+          <div
+            aria-hidden="true"
+            className="grid grid-cols-3 gap-px bg-main-border/70 border-t border-main-border"
+          >
+            {TOUR_STEPS.map((step, idx) => (
+              <div
+                key={step.step}
+                className={`h-[2px] transition-colors duration-200 ${
+                  idx <= currentIndex ? 'bg-main-pointDeep' : 'bg-transparent'
+                }`}
+              />
+            ))}
+          </div>
+
           {/* Caption & Step Footer */}
-          <div className="border-t border-main-border bg-main-bg px-5 sm:px-7 py-6 sm:py-7">
+          <div className="bg-main-bg px-5 sm:px-7 py-6 sm:py-7">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
               <div className="min-h-[84px] flex-1">
                 <p className="font-serif text-xs font-medium tracking-[0.22em] text-main-pointDeep tabular-nums mb-2">

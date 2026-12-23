@@ -15,11 +15,11 @@ export default {
           section: '#F4EFE6', // Soft Beige Section
           sectionAlt: '#EBE5DB', // Muted Beige
           point: '#CBB48A', // Champagne Gold
-          pointDeep: '#A89068', // Deep Champagne
+          pointDeep: '#8F754D', // Deep Champagne Bronze (WCAG AA on ivory)
           button: '#E8DCC8', // Soft Beige Button Base
           buttonHover: '#D6C3A1', // Champagne Hover
           text: '#3A2F2A', // Deep Warm Brown
-          textLight: '#786C65', // Muted Brown
+          textLight: '#665A53', // Refined Muted Brown (WCAG AA on beige)
           border: '#E6DFCF', // Soft Border
         },
       },
