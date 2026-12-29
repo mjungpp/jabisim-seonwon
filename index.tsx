@@ -1,4 +1,4 @@
-import React from 'react';
+import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
@@ -11,11 +11,11 @@ if (!rootElement) {
 }
 
 const app = (
-  <React.StrictMode>
+  <StrictMode>
     <BrowserRouter basename={BASENAME}>
       <App />
     </BrowserRouter>
-  </React.StrictMode>
+  </StrictMode>
 );
 
 if (rootElement.hasChildNodes()) {

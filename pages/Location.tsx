@@ -1,11 +1,11 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { CONTACT_INFO } from '../constants'
 import { motion } from 'framer-motion'
 import { useEntranceMotion } from '../hooks/useEntranceMotion'
 import { Check, Copy, ExternalLink } from 'lucide-react'
 import KakaoRoughMap from '../components/KakaoRoughMap'
 
-const Location: React.FC = () => {
+const Location = () => {
   const [isCopied, setIsCopied] = useState(false)
   const canAnimateIn = useEntranceMotion()
 

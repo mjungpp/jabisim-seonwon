@@ -1,15 +1,27 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEntranceMotion } from '../hooks/useEntranceMotion'
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 
 type DharmaCategory = 'all' | 'study' | 'purify'
 
-const DHARMA_TYPES = [
+interface DharmaType {
+  index: string
+  title: string
+  category: Exclude<DharmaCategory, 'all'>
+  categoryLabel: string
+  lead: string
+  description: string
+  time: string
+  timeNote?: string
+  eligibilityNote?: string
+}
+
+const DHARMA_TYPES: DharmaType[] = [
   {
     index: '01',
     title: '수요일 대법회',
-    category: 'study' as const,
+    category: 'study',
     categoryLabel: '공부 법회',
     lead: '심진 선생님 주관',
     description:
@@ -19,7 +31,7 @@ const DHARMA_TYPES = [
   {
     index: '02',
     title: '일요일 대법회',
-    category: 'study' as const,
+    category: 'study',
     categoryLabel: '공부 법회',
     lead: '심진 선생님 주관',
     description:
@@ -29,7 +41,7 @@ const DHARMA_TYPES = [
   {
     index: '03',
     title: '초하루 대법회',
-    category: 'purify' as const,
+    category: 'purify',
     categoryLabel: '정화 법회',
     lead: '좌명 대선사님 주관',
     description:
@@ -41,7 +53,7 @@ const DHARMA_TYPES = [
   {
     index: '04',
     title: '지장재일 대법회',
-    category: 'purify' as const,
+    category: 'purify',
     categoryLabel: '정화 법회',
     lead: '좌명 대선사님 주관',
     description:
@@ -62,7 +74,7 @@ const SCHEDULE_URL =
   'https://cafe.naver.com/f-e/cafes/23067114/menus/185?viewType=L'
 const KAKAO_URL = 'https://pf.kakao.com/_ZdxnHn/chat'
 
-const Program: React.FC = () => {
+const Program = () => {
   const [filter, setFilter] = useState<DharmaCategory>('all')
   const canAnimateIn = useEntranceMotion()
   const shouldReduceMotion = useReducedMotion()

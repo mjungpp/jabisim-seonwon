@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { NavLink, Outlet, useLocation, Link } from 'react-router-dom'
 import { Menu, X, ExternalLink } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -7,7 +7,7 @@ import { NAV_ITEMS, CONTACT_INFO } from '../constants'
 const KAKAO_URL = 'https://pf.kakao.com/_ZdxnHn/chat'
 const CAFE_URL = 'https://cafe.naver.com/chungseock53'
 
-const Layout: React.FC = () => {
+const Layout = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { pathname } = useLocation()
   const shouldReduceMotion = useReducedMotion()

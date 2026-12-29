@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { motion, useScroll, useSpring, type MotionProps } from 'framer-motion'
 import { useEntranceMotion } from '../hooks/useEntranceMotion'
 import { ArrowRight, Compass, Eye, Heart, Layers, RefreshCw } from 'lucide-react'
 
@@ -49,7 +49,7 @@ const STUDIES = [
   },
 ]
 
-const About: React.FC = () => {
+const About = () => {
   const [heroImageFailed, setHeroImageFailed] = useState(false)
   const canAnimateIn = useEntranceMotion()
   const { scrollYProgress } = useScroll()
@@ -61,12 +61,12 @@ const About: React.FC = () => {
 
   // 스크롤하면 나타나는 효과. 동작 줄이기 설정이나 JS가 꺼진 환경에서는
   // index.css와 index.html의 [data-reveal] 규칙으로 처음부터 보인다.
-  const revealProps = {
+  const revealProps: MotionProps & { 'data-reveal': string } = {
     'data-reveal': '',
     initial: { opacity: 0, y: 18 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, margin: '-80px' },
-    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const },
+    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
   }
 
   return (

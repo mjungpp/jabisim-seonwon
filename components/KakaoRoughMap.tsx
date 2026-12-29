@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // 카카오맵 "약도 만들기"로 생성한 자비심선원 약도.
 // 스크립트는 이 컴포넌트가 화면에 나올 때만 불러오고, 컨테이너 크기에 맞춰 Lander를 렌더링한다.
@@ -88,7 +88,7 @@ const ensureSafeOnDataLoad = () => {
   roughmap.onDataLoad = safeHandler
 }
 
-const KakaoRoughMap: React.FC<{ className?: string }> = ({ className = '' }) => {
+const KakaoRoughMap = ({ className = '' }: { className?: string }) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const [failed, setFailed] = useState(false)
 

@@ -1,10 +1,10 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useEntranceMotion } from '../hooks/useEntranceMotion'
 
-const Home: React.FC = () => {
+const Home = () => {
   const [heroImageFailed, setHeroImageFailed] = useState(false)
   const canAnimateIn = useEntranceMotion()
 

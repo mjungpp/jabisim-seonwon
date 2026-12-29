@@ -1,4 +1,3 @@
-import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
@@ -12,7 +11,7 @@ import RouteMeta from './components/RouteMeta'
 import { useMarkHydrated } from './hooks/useEntranceMotion'
 
 // 라우터는 index.tsx(브라우저)와 entry-server.tsx(빌드)에서 각각 감싼다
-const App: React.FC = () => {
+const App = () => {
   useMarkHydrated()
 
   return (

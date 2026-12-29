@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useEntranceMotion } from '../hooks/useEntranceMotion'
@@ -8,7 +8,7 @@ interface FaqItem {
   id: string
   category: 'mind' | 'visit'
   question: string
-  answer: React.ReactNode
+  answer: ReactNode
 }
 
 const ALL_FAQ_DATA: FaqItem[] = [
@@ -214,7 +214,7 @@ const CATEGORIES: { value: 'all' | 'mind' | 'visit'; label: string }[] = [
   { value: 'visit', label: '방문 · 참석 안내' },
 ]
 
-const FAQ: React.FC = () => {
+const FAQ = () => {
   const [category, setCategory] = useState<'all' | 'mind' | 'visit'>('all')
   const [activeId, setActiveId] = useState<string | null>('mind-0')
   const canAnimateIn = useEntranceMotion()
@@ -226,7 +226,7 @@ const FAQ: React.FC = () => {
   const renderSection = (
     title: string,
     items: FaqItem[],
-    action?: React.ReactNode
+    action?: ReactNode
   ) => (
     <section className="py-12 md:py-16">
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-5 border-b border-main-border">

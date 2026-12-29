@@ -10,7 +10,7 @@ const ScrollToTop = () => {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: 'instant' as any
+      behavior: 'instant'
     });
   }, [pathname]);
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import { motion, AnimatePresence, useReducedMotion, PanInfo } from 'framer-motion'
 import { ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react'
 
@@ -123,7 +123,7 @@ const TOUR_STEPS: TourStep[] = [
 const SWIPE_OFFSET_THRESHOLD = 55
 const SWIPE_VELOCITY_THRESHOLD = 450
 
-const TempleTour: React.FC = () => {
+const TempleTour = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [direction, setDirection] = useState(0)
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>(null)
@@ -170,7 +170,7 @@ const TempleTour: React.FC = () => {
     }
   }
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault()
       goNext()

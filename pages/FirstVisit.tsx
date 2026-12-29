@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import TempleTour from '../components/TempleTour'
 import { CONTACT_INFO } from '../constants'
@@ -17,7 +17,7 @@ const KAKAO_URL = 'https://pf.kakao.com/_ZdxnHn/chat'
 interface DetailItem {
   id: string
   title: string
-  content: React.ReactNode
+  content: ReactNode
 }
 
 const DETAIL_ITEMS: DetailItem[] = [
@@ -91,7 +91,7 @@ const DETAIL_ITEMS: DetailItem[] = [
   },
 ]
 
-const FirstVisit: React.FC = () => {
+const FirstVisit = () => {
   const [openId, setOpenId] = useState<string | null>(null)
   const canAnimateIn = useEntranceMotion()
 
