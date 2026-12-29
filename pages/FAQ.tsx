@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import SeoHead from '../components/SeoHead'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ExternalLink, Plus } from 'lucide-react'
 
@@ -294,8 +293,6 @@ const FAQ: React.FC = () => {
 
   return (
     <>
-      <SeoHead />
-
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Header & Interactive Filter */}
         <header className="max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 border-b border-main-border">

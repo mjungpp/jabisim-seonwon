@@ -14,6 +14,7 @@ import Program from './pages/Program'
 import FAQ from './pages/FAQ'
 import Location from './pages/Location'
 import ScrollToTop from './components/ScrollToTop'
+import RouteMeta from './components/RouteMeta'
 
 const BASENAME =
   import.meta.env.BASE_URL === '/'
@@ -40,6 +41,7 @@ const App: React.FC = () => {
     <Router basename={BASENAME}>
       <LegacyHashRedirect />
       <ScrollToTop />
+      <RouteMeta />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />

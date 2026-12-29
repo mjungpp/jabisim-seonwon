@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import SeoHead from '../components/SeoHead'
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { ArrowRight, Compass, Eye, Heart, Layers, RefreshCw } from 'lucide-react'
 
@@ -70,8 +69,6 @@ const About: React.FC = () => {
 
   return (
     <>
-      <SeoHead />
-
       {/* Reading progress bar positioned right below the 80px sticky header */}
       <motion.div
         aria-hidden="true"

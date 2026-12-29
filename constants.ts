@@ -10,6 +10,3 @@ export const NAV_ITEMS: NavItem[] = [
 export const CONTACT_INFO: ContactInfo = {
   address: "경기도 오산시 오산로 368번길 25, 2층",
 };
-
-export const SEO_KEYWORDS =
-  "자비심선원, 마음법, 기운 전환, 인생 전환, 법회, 구로자비부처님";

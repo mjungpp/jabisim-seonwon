@@ -7,6 +7,7 @@ import {
   SITE_URL,
   OG_IMAGE_URL,
   ORGANIZATION_JSON_LD,
+  getCanonicalUrl,
   type SeoRouteMeta,
 } from './seoRoutes'
 
@@ -16,11 +17,6 @@ function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-}
-
-function getCanonicalUrl(routePath: string): string {
-  const cleanPath = routePath.replace(/^\/+|\/+$/g, '')
-  return cleanPath ? `${SITE_URL}/${cleanPath}/` : `${SITE_URL}/`
 }
 
 function applyRouteSeoMeta(templateHtml: string, route: SeoRouteMeta): string {
@@ -34,43 +30,43 @@ function applyRouteSeoMeta(templateHtml: string, route: SeoRouteMeta): string {
     .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`)
     .replace(
       /<meta\s+[^>]*name="description"[^>]*>/i,
-      () => `<meta data-rh="true" name="description" content="${description}" />`
+      () => `<meta name="description" content="${description}" />`
     )
     .replace(
       /<meta\s+[^>]*property="og:title"[^>]*>/i,
-      () => `<meta data-rh="true" property="og:title" content="${title}" />`
+      () => `<meta property="og:title" content="${title}" />`
     )
     .replace(
       /<meta\s+[^>]*property="og:description"[^>]*>/i,
-      () => `<meta data-rh="true" property="og:description" content="${description}" />`
+      () => `<meta property="og:description" content="${description}" />`
     )
     .replace(
       /<meta\s+[^>]*property="og:url"[^>]*>/i,
-      () => `<meta data-rh="true" property="og:url" content="${canonical}" />`
+      () => `<meta property="og:url" content="${canonical}" />`
     )
     .replace(
       /<meta\s+[^>]*property="og:image"[^>]*>/i,
-      () => `<meta data-rh="true" property="og:image" content="${ogImage}" />`
+      () => `<meta property="og:image" content="${ogImage}" />`
     )
     .replace(
       /<meta\s+[^>]*name="twitter:title"[^>]*>/i,
-      () => `<meta data-rh="true" name="twitter:title" content="${title}" />`
+      () => `<meta name="twitter:title" content="${title}" />`
     )
     .replace(
       /<meta\s+[^>]*name="twitter:description"[^>]*>/i,
-      () => `<meta data-rh="true" name="twitter:description" content="${description}" />`
+      () => `<meta name="twitter:description" content="${description}" />`
     )
     .replace(
       /<meta\s+[^>]*name="twitter:image"[^>]*>/i,
-      () => `<meta data-rh="true" name="twitter:image" content="${ogImage}" />`
+      () => `<meta name="twitter:image" content="${ogImage}" />`
     )
     .replace(
       /<link\s+[^>]*rel="canonical"[^>]*>/i,
-      () => `<link data-rh="true" rel="canonical" href="${canonical}" />`
+      () => `<link rel="canonical" href="${canonical}" />`
     )
 
   if (!html.includes('application/ld+json')) {
-    const jsonLdTag = `    <script data-rh="true" type="application/ld+json">${JSON.stringify(ORGANIZATION_JSON_LD)}</script>\n  </head>`
+    const jsonLdTag = `    <script type="application/ld+json">${JSON.stringify(ORGANIZATION_JSON_LD)}</script>\n  </head>`
     html = html.replace(/<\/head>/i, () => jsonLdTag)
   }
 

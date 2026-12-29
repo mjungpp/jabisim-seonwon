@@ -93,3 +93,8 @@ export function getSeoRoute(pathname: string): SeoRouteMeta {
   const clean = `/${pathname.replace(/^\/+|\/+$/g, '')}`
   return SEO_ROUTES.find((route) => route.path === clean) ?? SEO_ROUTES[0]
 }
+
+export function getCanonicalUrl(routePath: string): string {
+  const cleanPath = routePath.replace(/^\/+|\/+$/g, '')
+  return cleanPath ? `${SITE_URL}/${cleanPath}/` : `${SITE_URL}/`
+}

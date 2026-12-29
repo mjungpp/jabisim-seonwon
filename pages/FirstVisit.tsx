@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import SeoHead from '../components/SeoHead'
 import TempleTour from '../components/TempleTour'
 import { CONTACT_INFO } from '../constants'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
@@ -101,8 +100,6 @@ const FirstVisit: React.FC = () => {
 
   return (
     <>
-      <SeoHead />
-
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Welcome Header + 4-Line Essentials */}
         <header className="max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-12 md:pb-16">

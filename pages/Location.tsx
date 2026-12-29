@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import SeoHead from '../components/SeoHead'
 import { CONTACT_INFO } from '../constants'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Check, Copy, ExternalLink } from 'lucide-react'
@@ -21,8 +20,6 @@ const Location: React.FC = () => {
 
   return (
     <>
-      <SeoHead />
-
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Editorial Page Header */}
         <header className="max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 border-b border-main-border">
