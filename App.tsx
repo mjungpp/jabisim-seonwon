@@ -1,10 +1,9 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import {
   BrowserRouter as Router,
   Routes,
   Route,
   Navigate,
-  useNavigate,
 } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
@@ -21,25 +20,9 @@ const BASENAME =
     ? '/'
     : import.meta.env.BASE_URL.replace(/\/+$/, '')
 
-// Redirect legacy HashRouter URLs (e.g. /#/about) to clean BrowserRouter paths
-const LegacyHashRedirect: React.FC = () => {
-  const navigate = useNavigate()
-
-  useEffect(() => {
-    const { hash } = window.location
-    if (hash.startsWith('#/')) {
-      const target = hash.slice(1) || '/'
-      navigate(target, { replace: true })
-    }
-  }, [navigate])
-
-  return null
-}
-
 const App: React.FC = () => {
   return (
     <Router basename={BASENAME}>
-      <LegacyHashRedirect />
       <ScrollToTop />
       <RouteMeta />
       <Routes>

@@ -81,16 +81,22 @@ const About: React.FC = () => {
         <section className="relative w-full overflow-hidden md:h-[min(54vw,calc(100svh-5rem))] md:min-h-[460px] md:max-h-[960px] md:flex md:items-center">
           <div className="relative w-full aspect-[7/8] max-h-[70svh] overflow-hidden md:absolute md:inset-0 md:aspect-auto md:max-h-none">
             {!heroImageFailed ? (
-              <motion.img
-                initial={shouldReduceMotion ? false : { scale: 1.04 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                src={`${import.meta.env.BASE_URL}info.webp`}
-                alt="구름 위 연꽃에 앉아 계신 부처님을 향해 빛의 길을 걸어가는 사람"
-                referrerPolicy="no-referrer"
-                onError={() => setHeroImageFailed(true)}
-                className="absolute inset-0 w-full h-full object-cover object-[87%_20%] md:object-[50%_20%]"
-              />
+              <picture className="contents">
+                <source
+                  media="(max-width: 767px)"
+                  srcSet={`${import.meta.env.BASE_URL}info-mobile.webp`}
+                />
+                <motion.img
+                  initial={shouldReduceMotion ? false : { scale: 1.04 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+                  src={`${import.meta.env.BASE_URL}info.webp`}
+                  alt="구름 위 연꽃에 앉아 계신 부처님을 향해 빛의 길을 걸어가는 사람"
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroImageFailed(true)}
+                  className="absolute inset-0 w-full h-full object-cover object-[68%_20%] md:object-[50%_20%]"
+                />
+              </picture>
             ) : (
               <div
                 aria-hidden="true"

@@ -7,7 +7,7 @@ export interface SeoRouteMeta {
 }
 
 export const SITE_URL = 'https://mjungpp.github.io/jabisim-seonwon'
-export const OG_IMAGE_URL = `${SITE_URL}/hero.jpeg`
+export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`
 
 export const ORGANIZATION_JSON_LD = {
   '@context': 'https://schema.org',
