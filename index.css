@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 개발할 때는 fonts/의 파일을 그대로 쓰고, 빌드할 때는 사이트에 쓰인 글자만 남긴다 (vite.config.ts) */
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./fonts/noto-sans-kr.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Serif KR';
+  src: url('./fonts/noto-serif-kr.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
 body {
   background-color: #fbf8f3;
   color: #3a2f2a;

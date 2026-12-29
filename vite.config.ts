@@ -3,6 +3,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build, defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import subsetFont from 'subset-font'
 import {
   SEO_ROUTES,
   SITE_URL,
@@ -110,6 +111,56 @@ function injectBody(html: string, body: string, routePath: string): string {
   return html.replace(EMPTY_ROOT, () => `<div id="root">${body}</div>`)
 }
 
+function listFiles(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const filePath = path.join(dir, entry.name)
+    return entry.isDirectory() ? listFiles(filePath) : [filePath]
+  })
+}
+
+// 빌드 결과에 쓰인 글자만 남겨 폰트를 줄이고, HTML에서 미리 불러오게 한다
+async function subsetFonts(outDir: string, base: string) {
+  const files = listFiles(outDir)
+  const htmlFiles = files.filter((file) => file.endsWith('.html'))
+  const fontFiles = files.filter((file) => file.endsWith('.woff2'))
+  const text = [...htmlFiles, ...files.filter((file) => file.endsWith('.js'))]
+    .map((file) => fs.readFileSync(file, 'utf-8'))
+    .join('')
+
+  const ascii = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i))
+  const used = new Set([...ascii, ...text.replace(/[\u0000-\u001f]/g, '')])
+
+  const available = new Set(fs.readFileSync('fonts/characters.txt', 'utf-8'))
+  const missing = [...used].filter(
+    (char) => /[\p{L}\p{N}]/u.test(char) && !available.has(char)
+  )
+  if (missing.length > 0) {
+    console.warn(`[fonts] 폰트에 없어 기본 글꼴로 보이는 글자: ${missing.join(' ')}`)
+  }
+
+  for (const file of fontFiles) {
+    const original = fs.readFileSync(file)
+    const subset = await subsetFont(original, [...used].join(''), {
+      targetFormat: 'woff2',
+    })
+    fs.writeFileSync(file, subset)
+    console.log(
+      `[fonts] ${path.basename(file)}: ${Math.round(original.length / 1024)}KB → ${Math.round(subset.length / 1024)}KB`
+    )
+  }
+
+  const preloads = fontFiles
+    .map((file) => {
+      const href = base + path.relative(outDir, file).split(path.sep).join('/')
+      return `    <link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />\n`
+    })
+    .join('')
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, 'utf-8')
+    fs.writeFileSync(file, html.replace('</title>\n', () => `</title>\n${preloads}`))
+  }
+}
+
 function buildSitemapXml(lastmod: string): string {
   const urls = SEO_ROUTES.map((route) => {
     const loc = getCanonicalUrl(route.path)
@@ -174,6 +225,8 @@ function staticSeoPagesPlugin(): Plugin {
         applyRouteSeoMeta(baseHtml, SEO_ROUTES[0]),
         'utf-8'
       )
+
+      await subsetFonts(resolvedOutDir, base)
 
       // Fresh sitemap.xml & robots.txt in build output
       const today = new Date().toISOString().slice(0, 10)
