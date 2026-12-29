@@ -117,9 +117,6 @@ const FirstVisit: React.FC = () => {
             >
               처음 오시는 분들을 환영합니다.
             </h1>
-            <p className="text-[15.5px] md:text-[17px] text-main-textLight leading-relaxed max-w-[52ch]">
-              마음법을 처음 접하시는 분도, 혼자 방문하시는 분도 편안하게 함께하실 수 있습니다.
-            </p>
 
             {/* 4-Line Quick Essentials */}
             <dl className="mt-9 md:mt-11 border-y border-main-border divide-y divide-main-border/80">

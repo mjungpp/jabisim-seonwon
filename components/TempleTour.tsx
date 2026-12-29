@@ -34,7 +34,7 @@ const TOUR_STEPS: TourStep[] = [
         id: 'desk',
         label: '1층 안내 테이블',
         description:
-          '처음 오시는 분은 이곳에서 스탭에게 말씀해 주세요. 입실 방법과 정성금 봉투 등 방문 안내를 도와드립니다.',
+          '방문 안내를 도와드립니다.',
         x: 56,
         y: 70,
       },
@@ -88,7 +88,7 @@ const TOUR_STEPS: TourStep[] = [
     shortLabel: '법회 · 법당 내부',
     title: '법회에 함께해요',
     description:
-      '편한 자리에 앉아 법문을 들으시면 됩니다. 필기하셔도 괜찮습니다.',
+      '편한 자리에 앉아 법문을 들으시면 됩니다.',
     image: 'tour/main-hall.webp',
     alt: '자비심선원 법당 내부 좌석과 정성금함, 법상 미니어처 일러스트',
     hotspots: [
@@ -96,7 +96,7 @@ const TOUR_STEPS: TourStep[] = [
         id: 'donation-box',
         label: '정성금함',
         description:
-          '법당 앞쪽 좌우에 정성금함이 놓여 있습니다. 준비하신 정성금을 정성껏 올려 주세요.',
+          '법당 앞쪽 좌우에 정성금함이 놓여 있습니다. 준비하신 정성금을 올릴 수 있습니다.',
         x: 37,
         y: 35,
       },
