@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useEntranceMotion } from '../hooks/useEntranceMotion'
 import { ArrowRight, ExternalLink, Plus } from 'lucide-react'
 
 interface FaqItem {
@@ -216,7 +217,7 @@ const CATEGORIES: { value: 'all' | 'mind' | 'visit'; label: string }[] = [
 const FAQ: React.FC = () => {
   const [category, setCategory] = useState<'all' | 'mind' | 'visit'>('all')
   const [activeId, setActiveId] = useState<string | null>('mind-0')
-  const shouldReduceMotion = useReducedMotion()
+  const canAnimateIn = useEntranceMotion()
 
   const toggleAccordion = (id: string) => {
     setActiveId((prev) => (prev === id ? null : id))
@@ -268,19 +269,13 @@ const FAQ: React.FC = () => {
                 />
               </button>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="mb-5 ml-7 md:ml-10 rounded-xl bg-main-bgAlt/80 border border-main-border/70 px-5 md:px-6 py-4 md:py-5 text-[15px] leading-[1.7]"
-                  >
-                    {item.answer}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* 닫혀 있어도 HTML에는 남겨서 검색엔진이 답변을 읽을 수 있게 한다 */}
+              <div
+                hidden={!isOpen}
+                className="mb-5 ml-7 md:ml-10 rounded-xl bg-main-bgAlt/80 border border-main-border/70 px-5 md:px-6 py-4 md:py-5 text-[15px] leading-[1.7] motion-safe:animate-answer-in"
+              >
+                {item.answer}
+              </div>
             </div>
           )
         })}
@@ -297,7 +292,7 @@ const FAQ: React.FC = () => {
         {/* Header & Interactive Filter */}
         <header className="max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 border-b border-main-border">
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            initial={canAnimateIn && { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col md:flex-row md:items-end md:justify-between gap-8"

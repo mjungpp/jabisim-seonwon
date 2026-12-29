@@ -3,6 +3,7 @@ export default {
   content: [
     './index.html',
     './*.{ts,tsx}',
+    './hooks/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
     './pages/**/*.{ts,tsx}',
   ],
@@ -26,6 +27,14 @@ export default {
       fontFamily: {
         sans: ['"Noto Sans KR"', 'sans-serif'],
         serif: ['"Noto Serif KR"', 'serif'],
+      },
+      keyframes: {
+        'answer-in': {
+          from: { opacity: '0', transform: 'translateY(-4px)' },
+        },
+      },
+      animation: {
+        'answer-in': 'answer-in 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
       },
       boxShadow: {
         warm: '0 10px 30px -10px rgba(168, 144, 104, 0.15)',

@@ -1,12 +1,13 @@
 import React, { useState } from 'react'
 import { CONTACT_INFO } from '../constants'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useEntranceMotion } from '../hooks/useEntranceMotion'
 import { Check, Copy, ExternalLink } from 'lucide-react'
 import KakaoRoughMap from '../components/KakaoRoughMap'
 
 const Location: React.FC = () => {
   const [isCopied, setIsCopied] = useState(false)
-  const shouldReduceMotion = useReducedMotion()
+  const canAnimateIn = useEntranceMotion()
 
   const handleCopyAddress = async () => {
     try {
@@ -24,7 +25,7 @@ const Location: React.FC = () => {
         {/* Editorial Page Header */}
         <header className="max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 border-b border-main-border">
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            initial={canAnimateIn && { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >

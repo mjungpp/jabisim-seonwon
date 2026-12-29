@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { defineConfig, type Plugin } from 'vite'
+import { pathToFileURL } from 'node:url'
+import { build, defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import {
   SEO_ROUTES,
@@ -73,6 +74,42 @@ function applyRouteSeoMeta(templateHtml: string, route: SeoRouteMeta): string {
   return html
 }
 
+const EMPTY_ROOT = '<div id="root"></div>'
+
+// 앱을 Node에서 실행할 수 있게 한 번 더 빌드해서, 페이지 본문을 HTML 문자열로 만드는 함수를 가져온다
+async function loadRenderer(base: string) {
+  const tempDir = path.resolve(process.cwd(), 'node_modules/.prerender')
+  await build({
+    configFile: false,
+    base,
+    logLevel: 'warn',
+    plugins: [react()],
+    ssr: { noExternal: true },
+    build: {
+      ssr: 'entry-server.tsx',
+      outDir: tempDir,
+      emptyOutDir: true,
+      copyPublicDir: false,
+      rollupOptions: { output: { entryFileNames: 'entry-server.mjs' } },
+    },
+  })
+  const entryUrl = pathToFileURL(path.join(tempDir, 'entry-server.mjs')).href
+  const { render } = (await import(`${entryUrl}?t=${Date.now()}`)) as {
+    render: (url: string) => string
+  }
+  return render
+}
+
+function injectBody(html: string, body: string, routePath: string): string {
+  if (!html.includes(EMPTY_ROOT)) {
+    throw new Error(`index.html에 ${EMPTY_ROOT} 가 없어 본문을 넣을 수 없습니다`)
+  }
+  if (!body.includes('<h1')) {
+    throw new Error(`${routePath} 페이지의 본문이 만들어지지 않았습니다`)
+  }
+  return html.replace(EMPTY_ROOT, () => `<div id="root">${body}</div>`)
+}
+
 function buildSitemapXml(lastmod: string): string {
   const urls = SEO_ROUTES.map((route) => {
     const loc = getCanonicalUrl(route.path)
@@ -97,27 +134,32 @@ function buildSitemapXml(lastmod: string): string {
 
 function staticSeoPagesPlugin(): Plugin {
   let outDir = 'dist'
+  let base = '/'
 
   return {
     name: 'static-seo-pages',
     apply: 'build',
     configResolved(config) {
       outDir = config.build.outDir || 'dist'
+      base = config.base
     },
-    closeBundle() {
+    async closeBundle() {
       const resolvedOutDir = path.resolve(process.cwd(), outDir)
       const indexPath = path.join(resolvedOutDir, 'index.html')
       if (!fs.existsSync(indexPath)) return
 
       const baseHtml = fs.readFileSync(indexPath, 'utf-8')
-      let rootHtml = baseHtml
+      const render = await loadRenderer(base)
 
       for (const route of SEO_ROUTES) {
-        const routeHtml = applyRouteSeoMeta(baseHtml, route)
         const cleanPath = route.path.replace(/^\/+|\/+$/g, '')
+        const routeHtml = injectBody(
+          applyRouteSeoMeta(baseHtml, route),
+          render(cleanPath ? `${base}${cleanPath}/` : base),
+          route.path
+        )
 
         if (!cleanPath) {
-          rootHtml = routeHtml
           fs.writeFileSync(indexPath, routeHtml, 'utf-8')
         } else {
           const routeDir = path.join(resolvedOutDir, cleanPath)
@@ -126,8 +168,12 @@ function staticSeoPagesPlugin(): Plugin {
         }
       }
 
-      // GitHub Pages fallback for unknown paths or legacy URLs
-      fs.writeFileSync(path.join(resolvedOutDir, '404.html'), rootHtml, 'utf-8')
+      // GitHub Pages fallback for unknown paths. 본문 없이 두면 브라우저에서 홈으로 이동한다
+      fs.writeFileSync(
+        path.join(resolvedOutDir, '404.html'),
+        applyRouteSeoMeta(baseHtml, SEO_ROUTES[0]),
+        'utf-8'
+      )
 
       // Fresh sitemap.xml & robots.txt in build output
       const today = new Date().toISOString().slice(0, 10)

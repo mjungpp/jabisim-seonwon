@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useEntranceMotion } from '../hooks/useEntranceMotion'
 
 const Home: React.FC = () => {
   const [heroImageFailed, setHeroImageFailed] = useState(false)
-  const shouldReduceMotion = useReducedMotion()
+  const canAnimateIn = useEntranceMotion()
 
   return (
     <>
@@ -20,7 +21,7 @@ const Home: React.FC = () => {
                 srcSet={`${import.meta.env.BASE_URL}hero-mobile.webp`}
               />
               <motion.img
-                initial={shouldReduceMotion ? false : { scale: 1.05 }}
+                initial={canAnimateIn && { scale: 1.05 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
                 src={`${import.meta.env.BASE_URL}hero.webp`}
@@ -54,7 +55,7 @@ const Home: React.FC = () => {
         {/* Focal Centerpiece */}
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center py-12">
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            initial={canAnimateIn && { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -100,7 +101,7 @@ const Home: React.FC = () => {
 
         {/* Distinct Warm Ivory Action Cards at Hero Base */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+          initial={canAnimateIn && { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-10 pb-8 md:pb-10"

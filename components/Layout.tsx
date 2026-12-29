@@ -170,7 +170,7 @@ const Layout: React.FC = () => {
                   className="text-main-pointDeep transition-transform duration-150 group-hover:translate-x-0.5"
                 />
               </a>
-              <p>&copy; {new Date().getFullYear()} 자비심선원. All rights reserved.</p>
+              <p suppressHydrationWarning>&copy; {new Date().getFullYear()} 자비심선원. All rights reserved.</p>
             </div>
           </div>
         </div>

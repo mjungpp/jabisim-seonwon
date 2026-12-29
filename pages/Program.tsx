@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { useEntranceMotion } from '../hooks/useEntranceMotion'
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 
 type DharmaCategory = 'all' | 'study' | 'purify'
@@ -63,6 +64,7 @@ const KAKAO_URL = 'https://pf.kakao.com/_ZdxnHn/chat'
 
 const Program: React.FC = () => {
   const [filter, setFilter] = useState<DharmaCategory>('all')
+  const canAnimateIn = useEntranceMotion()
   const shouldReduceMotion = useReducedMotion()
 
   const filteredItems =
@@ -76,7 +78,7 @@ const Program: React.FC = () => {
         {/* Header & Interactive Filter Controls */}
         <header className="max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 border-b border-main-border">
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            initial={canAnimateIn && { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col md:flex-row md:items-end md:justify-between gap-8"
@@ -131,7 +133,7 @@ const Program: React.FC = () => {
               <motion.li
                 key={item.title}
                 layout={!shouldReduceMotion}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                initial={canAnimateIn && { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="py-8 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start"

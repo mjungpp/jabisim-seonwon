@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { motion, useScroll, useSpring } from 'framer-motion'
+import { useEntranceMotion } from '../hooks/useEntranceMotion'
 import { ArrowRight, Compass, Eye, Heart, Layers, RefreshCw } from 'lucide-react'
 
 const STORIES = [
@@ -50,7 +51,7 @@ const STUDIES = [
 
 const About: React.FC = () => {
   const [heroImageFailed, setHeroImageFailed] = useState(false)
-  const shouldReduceMotion = useReducedMotion()
+  const canAnimateIn = useEntranceMotion()
   const { scrollYProgress } = useScroll()
   const progressScaleX = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -58,14 +59,15 @@ const About: React.FC = () => {
     restDelta: 0.001,
   })
 
-  const revealProps = shouldReduceMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 18 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: '-80px' },
-        transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const },
-      }
+  // 스크롤하면 나타나는 효과. 동작 줄이기 설정이나 JS가 꺼진 환경에서는
+  // index.css와 index.html의 [data-reveal] 규칙으로 처음부터 보인다.
+  const revealProps = {
+    'data-reveal': '',
+    initial: { opacity: 0, y: 18 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-80px' },
+    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const },
+  }
 
   return (
     <>
@@ -87,7 +89,7 @@ const About: React.FC = () => {
                   srcSet={`${import.meta.env.BASE_URL}info-mobile.webp`}
                 />
                 <motion.img
-                  initial={shouldReduceMotion ? false : { scale: 1.04 }}
+                  initial={canAnimateIn && { scale: 1.04 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                   src={`${import.meta.env.BASE_URL}info.webp`}
@@ -111,7 +113,7 @@ const About: React.FC = () => {
 
           <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-10">
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              initial={canAnimateIn && { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="pt-6 text-center md:pt-0 md:pb-[6vw] md:text-left"
@@ -163,7 +165,8 @@ const About: React.FC = () => {
             {STORIES.map((story, idx) => (
               <motion.li
                 key={story.index}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                data-reveal=""
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{
@@ -214,7 +217,8 @@ const About: React.FC = () => {
               {STUDIES.map((item, idx) => (
                 <motion.li
                   key={item.index}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                  data-reveal=""
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{

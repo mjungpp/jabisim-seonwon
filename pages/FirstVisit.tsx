@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import TempleTour from '../components/TempleTour'
 import { CONTACT_INFO } from '../constants'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useEntranceMotion } from '../hooks/useEntranceMotion'
 import { ArrowRight, ArrowUpRight, ExternalLink, Plus } from 'lucide-react'
 
 // 네이버 카페 게시판: 185 = 법회 일정, 197 = 법회신청
@@ -92,7 +93,7 @@ const DETAIL_ITEMS: DetailItem[] = [
 
 const FirstVisit: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(null)
-  const shouldReduceMotion = useReducedMotion()
+  const canAnimateIn = useEntranceMotion()
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id))
@@ -104,7 +105,7 @@ const FirstVisit: React.FC = () => {
         {/* Welcome Header + 4-Line Essentials */}
         <header className="max-w-5xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-12 md:pb-16">
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            initial={canAnimateIn && { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -238,30 +239,13 @@ const FirstVisit: React.FC = () => {
                       />
                     </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={
-                            shouldReduceMotion
-                              ? { opacity: 1 }
-                              : { opacity: 0, y: -4 }
-                          }
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={
-                            shouldReduceMotion
-                              ? { opacity: 0 }
-                              : { opacity: 0, y: -4 }
-                          }
-                          transition={{
-                            duration: 0.2,
-                            ease: [0.16, 1, 0.3, 1],
-                          }}
-                          className="mb-5 ml-7 md:ml-8 rounded-xl bg-main-bg border border-main-border/80 px-5 md:px-6 py-4 md:py-5 text-[15px] leading-[1.75]"
-                        >
-                          {item.content}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {/* 닫혀 있어도 HTML에는 남겨서 검색엔진이 내용을 읽을 수 있게 한다 */}
+                    <div
+                      hidden={!isOpen}
+                      className="mb-5 ml-7 md:ml-8 rounded-xl bg-main-bg border border-main-border/80 px-5 md:px-6 py-4 md:py-5 text-[15px] leading-[1.75] motion-safe:animate-answer-in"
+                    >
+                      {item.content}
+                    </div>
                   </div>
                 )
               })}
