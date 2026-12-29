@@ -88,3 +88,8 @@ export const SEO_ROUTES: SeoRouteMeta[] = [
     changefreq: 'monthly',
   },
 ]
+
+export function getSeoRoute(pathname: string): SeoRouteMeta {
+  const clean = `/${pathname.replace(/^\/+|\/+$/g, '')}`
+  return SEO_ROUTES.find((route) => route.path === clean) ?? SEO_ROUTES[0]
+}

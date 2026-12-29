@@ -21,10 +21,7 @@ const Location: React.FC = () => {
 
   return (
     <>
-      <SeoHead
-        title="오시는 길 | 자비심선원"
-        description="경기도 오산시 오산로 368번길 25. 오산대역 1번 출구 도보 10분. 주차 가능."
-      />
+      <SeoHead />
 
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Editorial Page Header */}

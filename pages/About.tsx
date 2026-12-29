@@ -70,10 +70,7 @@ const About: React.FC = () => {
 
   return (
     <>
-      <SeoHead
-        title="소개 | 자비심선원"
-        description="마음법을 공부하는 이유는 현실에서 잘 사는 것, 인간답게 잘 사는 것입니다. 자비심선원은 부처님의 가르침을 중심에 두고 마음법을 배우는 곳입니다."
-      />
+      <SeoHead />
 
       {/* Reading progress bar positioned right below the 80px sticky header */}
       <motion.div
@@ -83,57 +80,55 @@ const About: React.FC = () => {
       />
 
       <article className="bg-main-bg text-main-text font-sans break-keep">
-        {/* Hero Section */}
-        <section className="relative w-full h-[64vh] min-h-[480px] max-h-[680px] flex items-center justify-center overflow-hidden bg-[#3A2F2A]">
-          {!heroImageFailed ? (
-            <motion.img
-              initial={shouldReduceMotion ? false : { scale: 1.06 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-              src={`${import.meta.env.BASE_URL}info.webp`}
-              alt="자비심선원 소개 배경"
-              referrerPolicy="no-referrer"
-              onError={() => setHeroImageFailed(true)}
-              className="absolute inset-0 w-full h-full object-cover object-center"
-            />
-          ) : (
+        {/* Hero Section: 모바일은 이미지 아래에 글, 데스크톱은 이미지 왼쪽 여백에 글 */}
+        <section className="relative w-full overflow-hidden md:h-[min(54vw,calc(100svh-5rem))] md:min-h-[460px] md:max-h-[960px] md:flex md:items-center">
+          <div className="relative w-full aspect-[7/8] max-h-[70svh] overflow-hidden md:absolute md:inset-0 md:aspect-auto md:max-h-none">
+            {!heroImageFailed ? (
+              <motion.img
+                initial={shouldReduceMotion ? false : { scale: 1.04 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+                src={`${import.meta.env.BASE_URL}info.webp`}
+                alt="구름 위 연꽃에 앉아 계신 부처님을 향해 빛의 길을 걸어가는 사람"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImageFailed(true)}
+                className="absolute inset-0 w-full h-full object-cover object-[87%_20%] md:object-[50%_20%]"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-br from-main-bg via-main-section to-main-button"
+              />
+            )}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-br from-[#4D3F36] via-[#6B5A4C] to-[#A89068]"
+              className="absolute inset-x-0 bottom-0 h-16 md:h-20 bg-gradient-to-t from-main-bg to-transparent"
             />
-          )}
+          </div>
 
-          {/* Measured scrim preserving warm cloud tones while ensuring crisp headline contrast */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#2A1F18]/45 via-[#2A1F18]/35 to-[#2A1F18]/50"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-main-bg via-main-bg/60 to-transparent"
-          />
-
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 max-w-4xl mx-auto px-6 pb-8 text-center"
-          >
-            <p className="text-xs md:text-[13px] font-medium tracking-[0.28em] text-[#E8DCC8] mb-6">
-              자비심선원 소개
-            </p>
-            <h1
-              className="font-serif font-semibold text-white tracking-tight leading-[1.28]"
-              style={{ fontSize: 'clamp(2.1rem, 4.8vw, 3.65rem)', textWrap: 'balance' }}
+          <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-10">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="pt-6 text-center md:pt-0 md:pb-[6vw] md:text-left"
             >
-              현실에서 잘 사는 것,
-              <br />
-              <span className="text-[#F0E3CC]">인간답게 잘 사는 것.</span>
-            </h1>
-            <p className="mt-6 text-base md:text-lg font-normal text-white/90 tracking-tight">
-              마음법을 공부하는 이유입니다.
-            </p>
-          </motion.div>
+              <p className="text-xs md:text-[13px] font-medium tracking-[0.28em] text-main-pointDeep mb-4 md:mb-6">
+                자비심선원 소개
+              </p>
+              <h1
+                className="font-serif font-semibold text-main-text tracking-tight leading-[1.32]"
+                style={{ fontSize: 'clamp(1.9rem, 3.7vw, 3.5rem)' }}
+              >
+                현실에서 잘 사는 것,
+                <br />
+                <span className="text-[#7E6642]">인간답게 잘 사는 것.</span>
+              </h1>
+              <p className="mt-4 md:mt-6 text-base md:text-lg text-[#5C4F46] tracking-tight">
+                마음법을 공부하는 이유입니다.
+              </p>
+            </motion.div>
+          </div>
         </section>
 
         {/* What Jabisim Seonwon is — short definition right below the banner */}

@@ -34,43 +34,43 @@ function applyRouteSeoMeta(templateHtml: string, route: SeoRouteMeta): string {
     .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`)
     .replace(
       /<meta\s+[^>]*name="description"[^>]*>/i,
-      () => `<meta name="description" content="${description}" />`
+      () => `<meta data-rh="true" name="description" content="${description}" />`
     )
     .replace(
       /<meta\s+[^>]*property="og:title"[^>]*>/i,
-      () => `<meta property="og:title" content="${title}" />`
+      () => `<meta data-rh="true" property="og:title" content="${title}" />`
     )
     .replace(
       /<meta\s+[^>]*property="og:description"[^>]*>/i,
-      () => `<meta property="og:description" content="${description}" />`
+      () => `<meta data-rh="true" property="og:description" content="${description}" />`
     )
     .replace(
       /<meta\s+[^>]*property="og:url"[^>]*>/i,
-      () => `<meta property="og:url" content="${canonical}" />`
+      () => `<meta data-rh="true" property="og:url" content="${canonical}" />`
     )
     .replace(
       /<meta\s+[^>]*property="og:image"[^>]*>/i,
-      () => `<meta property="og:image" content="${ogImage}" />`
+      () => `<meta data-rh="true" property="og:image" content="${ogImage}" />`
     )
     .replace(
       /<meta\s+[^>]*name="twitter:title"[^>]*>/i,
-      () => `<meta name="twitter:title" content="${title}" />`
+      () => `<meta data-rh="true" name="twitter:title" content="${title}" />`
     )
     .replace(
       /<meta\s+[^>]*name="twitter:description"[^>]*>/i,
-      () => `<meta name="twitter:description" content="${description}" />`
+      () => `<meta data-rh="true" name="twitter:description" content="${description}" />`
     )
     .replace(
       /<meta\s+[^>]*name="twitter:image"[^>]*>/i,
-      () => `<meta name="twitter:image" content="${ogImage}" />`
+      () => `<meta data-rh="true" name="twitter:image" content="${ogImage}" />`
     )
     .replace(
       /<link\s+[^>]*rel="canonical"[^>]*>/i,
-      () => `<link rel="canonical" href="${canonical}" />`
+      () => `<link data-rh="true" rel="canonical" href="${canonical}" />`
     )
 
   if (!html.includes('application/ld+json')) {
-    const jsonLdTag = `    <script type="application/ld+json">${JSON.stringify(ORGANIZATION_JSON_LD)}</script>\n  </head>`
+    const jsonLdTag = `    <script data-rh="true" type="application/ld+json">${JSON.stringify(ORGANIZATION_JSON_LD)}</script>\n  </head>`
     html = html.replace(/<\/head>/i, () => jsonLdTag)
   }
 

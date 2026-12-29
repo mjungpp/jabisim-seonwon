@@ -294,10 +294,7 @@ const FAQ: React.FC = () => {
 
   return (
     <>
-      <SeoHead
-        title="자주 묻는 질문 | 자비심선원"
-        description="자비심선원은 무엇을 하는 곳인가요? 마음법 공부에 대한 궁금증과 방문/참석에 대한 자주 묻는 질문을 확인하세요."
-      />
+      <SeoHead />
 
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Header & Interactive Filter */}

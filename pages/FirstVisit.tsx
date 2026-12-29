@@ -101,10 +101,7 @@ const FirstVisit: React.FC = () => {
 
   return (
     <>
-      <SeoHead
-        title="처음 오시는 분 안내 | 자비심선원"
-        description="자비심선원 첫 방문 안내. 법회 시간, 위치, 준비 사항, 미리 둘러보기까지 처음 오시는 분께 필요한 핵심 내용을 담았습니다."
-      />
+      <SeoHead />
 
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Welcome Header + 4-Line Essentials */}

@@ -73,10 +73,7 @@ const Program: React.FC = () => {
 
   return (
     <>
-      <SeoHead
-        title="법회 안내 | 자비심선원"
-        description="자비심선원 법회 안내. 심진 선생님과 함께하는 수요일 대법회, 일요일 대법회(공부 법회)와 좌명 대선사님이 주관하시는 초하루 대법회, 지장재일 대법회(정화 법회)가 열립니다. 정화 법회 일정은 월간 일정표를 확인해주세요."
-      />
+      <SeoHead />
 
       <article className="bg-main-bg text-main-text font-sans break-keep">
         {/* Header & Interactive Filter Controls */}

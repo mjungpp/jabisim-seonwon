@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SeoHead from '../components/SeoHead'
-import { SEO_DEFAULTS } from '../constants'
+import { SEO_KEYWORDS } from '../constants'
 import { motion, useReducedMotion } from 'framer-motion'
 
 const Home: React.FC = () => {
@@ -11,11 +11,7 @@ const Home: React.FC = () => {
 
   return (
     <>
-      <SeoHead
-        title={SEO_DEFAULTS.title}
-        description={SEO_DEFAULTS.description}
-        keywords={SEO_DEFAULTS.keywords}
-      />
+      <SeoHead keywords={SEO_KEYWORDS} />
 
       {/* Luminous Warm Ivory Editorial Hero */}
       <section className="relative w-full flex-1 min-h-[580px] sm:min-h-[620px] md:min-h-[680px] flex flex-col justify-between overflow-hidden bg-main-bg">

@@ -1,22 +1,25 @@
 import React from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useLocation } from 'react-router-dom'
-import { SITE_URL, OG_IMAGE_URL, ORGANIZATION_JSON_LD } from '../seoRoutes'
+import {
+  SITE_URL,
+  OG_IMAGE_URL,
+  ORGANIZATION_JSON_LD,
+  getSeoRoute,
+} from '../seoRoutes'
 
 interface SeoHeadProps {
-  title?: string
-  description?: string
   keywords?: string
   extraJsonLd?: Record<string, unknown>
 }
 
 const SeoHead: React.FC<SeoHeadProps> = ({
-  title,
-  description,
   keywords,
   extraJsonLd,
 }) => {
   const location = useLocation()
+  // 제목·설명은 seoRoutes.ts에서만 관리 (빌드 시 생성되는 정적 HTML과 동일하게 유지)
+  const { title, description } = getSeoRoute(location.pathname)
   const cleanPath = location.pathname.replace(/^\/+|\/+$/g, '')
   const canonicalUrl = cleanPath ? `${SITE_URL}/${cleanPath}/` : `${SITE_URL}/`
 
