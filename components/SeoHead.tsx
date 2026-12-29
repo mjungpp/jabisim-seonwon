@@ -1,71 +1,58 @@
-import React from "react";
-import { Helmet } from "react-helmet-async";
-import { useLocation } from "react-router-dom";
+import React from 'react'
+import { Helmet } from 'react-helmet-async'
+import { useLocation } from 'react-router-dom'
+import { SITE_URL, OG_IMAGE_URL, ORGANIZATION_JSON_LD } from '../seoRoutes'
 
 interface SeoHeadProps {
-  title?: string;
-  description?: string;
-  keywords?: string;
+  title?: string
+  description?: string
+  keywords?: string
+  extraJsonLd?: Record<string, unknown>
 }
 
-const SeoHead: React.FC<SeoHeadProps> = ({ title, description, keywords }) => {
-  const location = useLocation();
-  const currentUrl = `https://mjungpp.github.io/jabisim-seonwon${location.pathname}`;
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "ReligiousOrganization",
-    name: "자비심선원",
-    url: "https://mjungpp.github.io/jabisim-seonwon",
-    logo: `https://mjungpp.github.io/jabisim-seonwon/hero.jpeg`,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "오산로 368번길 25, 2층",
-      addressLocality: "오산시",
-      addressRegion: "경기도",
-      postalCode: "18114",
-      addressCountry: "KR",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      email: "contact@jabisim.org",
-    },
-    sameAs: ["https://pf.kakao.com/_example"],
-  };
+const SeoHead: React.FC<SeoHeadProps> = ({
+  title,
+  description,
+  keywords,
+  extraJsonLd,
+}) => {
+  const location = useLocation()
+  const cleanPath = location.pathname.replace(/^\/+|\/+$/g, '')
+  const canonicalUrl = cleanPath ? `${SITE_URL}/${cleanPath}/` : `${SITE_URL}/`
 
   return (
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="keywords" content={keywords} />
-      <link rel="canonical" href={currentUrl} />
+      {keywords && <meta name="keywords" content={keywords} />}
+      <link rel="canonical" href={canonicalUrl} />
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />
-      <meta property="og:url" content={currentUrl} />
+      <meta property="og:site_name" content="자비심선원" />
+      <meta property="og:locale" content="ko_KR" />
+      <meta property="og:url" content={canonicalUrl} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta
-        property="og:image"
-        content="https://picsum.photos/seed/jabisim/1200/630"
-      />
+      <meta property="og:image" content={OG_IMAGE_URL} />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta
-        name="twitter:image"
-        content="https://picsum.photos/seed/jabisim/1200/630"
-      />
+      <meta name="twitter:image" content={OG_IMAGE_URL} />
 
       {/* JSON-LD Structured Data */}
       <script type="application/ld+json">
-        {JSON.stringify(structuredData)}
+        {JSON.stringify(ORGANIZATION_JSON_LD)}
       </script>
+      {extraJsonLd && (
+        <script type="application/ld+json">
+          {JSON.stringify(extraJsonLd)}
+        </script>
+      )}
     </Helmet>
-  );
-};
+  )
+}
 
-export default SeoHead;
+export default SeoHead

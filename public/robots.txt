@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mjungpp.github.io/jabisim-seonwon/sitemap.xml
