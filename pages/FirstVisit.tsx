@@ -61,7 +61,7 @@ const DETAIL_ITEMS: DetailItem[] = [
     content: (
       <div className="space-y-2.5 text-main-textLight">
         <p>
-          정성금은 정해진 금액 없이 각자의 마음과 정성에 따라 올리시면 됩니다. 봉투를 미리 준비하지 못하신 경우에는 입구에서 받으실 수 있습니다.
+          법회에 참석할 때 정성금을 올립니다. 정해진 금액 없이 각자의 마음과 정성에 따라 준비하시면 되며, 봉투가 필요하신 경우 입구에서 받으실 수 있습니다.
         </p>
         <a
           href={DONATION_URL}

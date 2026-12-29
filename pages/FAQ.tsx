@@ -19,9 +19,9 @@ const ALL_FAQ_DATA: FaqItem[] = [
     answer: (
       <div className="space-y-1.5 text-main-textLight">
         <p>
-          자비심선원은 구로자비부처님께서 내려주신{' '}
-          <strong className="text-main-text font-semibold">마음법</strong>을
-          배우는 곳입니다. 기도만 드리는 공간이 아니라, 삶의 방향을 바로 세우기 위해 공부하고 실천하는 자리입니다.
+          자비심선원은 구로자비부처님의{' '}
+          <strong className="text-main-text font-semibold">마음법</strong>을 배우고 실천하는 곳입니다. 부처님의 힘으로 마음과 현실의 문제를 풀며,{' '}
+          <strong className="text-main-text font-semibold">내 삶의 주인공</strong>으로 서는 공부를 함께합니다.
         </p>
       </div>
     ),
@@ -43,21 +43,10 @@ const ALL_FAQ_DATA: FaqItem[] = [
     question: '기존에 알고 있던 불교와 무엇이 다른가요?',
     answer: (
       <p className="text-main-textLight">
-        경전을 해석하거나 이론을 배우는 공부가 아니라,{' '}
+        부처님의 가르침과 힘으로{' '}
         <strong className="text-main-text font-semibold">지금 내 삶에 직접 적용하는 공부</strong>
-        입니다. 삶이 왜 반복되고, 왜 막히는지 그{' '}
-        <strong className="text-main-text font-semibold">근본 원인</strong>을 다루는 데 중심을 둡니다.
-      </p>
-    ),
-  },
-  {
-    id: 'mind-3',
-    category: 'mind',
-    question: '마음법은 종교인가요?',
-    answer: (
-      <p className="text-main-textLight">
-        마음법은 부처님의 가르침을 바탕으로 합니다. 다만 믿음에 머무르지 않고, 그 가르침을 내 삶에 적용해{' '}
-        <strong className="text-main-text font-semibold">진짜 성공과 행복</strong>을 찾아가는 공부입니다.
+        입니다. 삶이 왜 반복되고 막히는지 그{' '}
+        <strong className="text-main-text font-semibold">근본 원인</strong>을 함께 정화하고 풀어내며, 현실에서 내가 행복해지는 변화를 만들어 갑니다.
       </p>
     ),
   },
@@ -67,8 +56,10 @@ const ALL_FAQ_DATA: FaqItem[] = [
     question: '자비심선원에서는 무엇을 배우나요?',
     answer: (
       <p className="text-main-textLight">
-        내 생각과 감정이 어디에서 비롯되는지 알아보고, 일상에서{' '}
-        <strong className="text-main-text font-semibold">마음을 잘 쓰는 방법</strong>을 배웁니다.
+        인생의 주인공으로 서는 사고력부터{' '}
+        <strong className="text-main-text font-semibold">부처님의 자기사랑</strong>, 감정과 현실을 바꾸는{' '}
+        <strong className="text-main-text font-semibold">부처님의 기운법</strong>, 그리고 일상에서 꼭 필요한{' '}
+        <strong className="text-main-text font-semibold">다섯 가지(교감·공감·수용·인정·칭찬)</strong>를 배웁니다.
       </p>
     ),
   },
@@ -89,9 +80,6 @@ const ALL_FAQ_DATA: FaqItem[] = [
             (심진 선생님 주관): 마음법을 배우고 현실에서 적용하는 법을 익힙니다.
           </li>
         </ul>
-        <p>
-          법회에서 배운 가르침을 일상에서 하나씩 실천해 나갑니다.
-        </p>
       </div>
     ),
   },
@@ -101,7 +89,7 @@ const ALL_FAQ_DATA: FaqItem[] = [
     question: '공부하면 어떤 변화가 있나요?',
     answer: (
       <p className="text-main-textLight">
-        기운의 흐름이 바로 서면 근본의 변화가 시작되고, 그 변화는 자연스럽게 삶으로 이어집니다. 막혀 있던 일이 풀리고, 마음의 중심이 바로 서며, 내가 가야 할 길이 분명해집니다.
+        기운의 흐름이 바뀌면서 나를 사랑하고, 가족과 화목해지며, 사회에서도 인정받는 사람으로 변화해 갑니다. 감정과 몸, 현실의 문제들이 풀려 갑니다.
       </p>
     ),
   },

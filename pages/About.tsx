@@ -19,9 +19,9 @@ const STORIES = [
     index: '02',
     title: '보이는 것과 보이지 않는 것',
     paragraphs: [
-      '우리는 눈에 보이는 물질의 세상에 살고 있습니다.',
-      '우리의 삶에는 눈에 보이는 환경뿐만 아니라 생각과 마음도 영향을 미칩니다.',
-      '마음법에서는 우리 삶을 이루는 보이지 않는 힘을 ‘기운’이라고 합니다.',
+      '우리는 눈에 보이는 물질의 세상에 살고 있지만, 삶에는 눈에 보이지 않는 힘도 함께 작용합니다.',
+      '마음법에서는 이 보이지 않는 힘을 ‘기운’이라고 합니다.',
+      '혼자서는 바꾸기 힘든 기운의 흐름을, 부처님의 힘과 정화로 함께 풀어가며 공부합니다.',
     ],
     point: '기운이 바뀌면 삶도 바뀝니다.',
     icon: Layers,
@@ -31,21 +31,21 @@ const STORIES = [
 const STUDIES = [
   {
     index: '01',
-    title: '나를 이해하는 공부',
-    text: '내 마음을 들여다보며 생각과 감정이 어디에서 비롯되는지 알아갑니다.',
+    title: '인생의 주인공이 되는 법',
+    text: '스스로를 소중히 여기는 자기믿음과 올바른 사고력을 키워, 나·가족·사회 속에서 원하는 행복과 성공을 만들어 갑니다.',
     icon: Compass,
   },
   {
     index: '02',
-    title: '나를 변화시키는 공부',
-    text: '익숙한 생각에서 벗어나 새로운 시선으로 바라보며, 삶의 변화를 만들어 갑니다.',
-    icon: RefreshCw,
+    title: '부처님의 자기사랑과 다섯 가지',
+    text: '교감·공감·수용·인정·칭찬을 통해 나 자신을 올바르게 사랑하고, 가족과 사회가 하나로 어우러지는 법을 배웁니다.',
+    icon: Heart,
   },
   {
     index: '03',
-    title: '나를 사랑하는 공부',
-    text: '내 안의 감정과 기운을 따뜻하게 품어주며, 나 자신을 이해하고 사랑하는 법을 배웁니다.',
-    icon: Heart,
+    title: '부처님의 기운법',
+    text: '마음법의 핵심으로, 쉽게 풀리지 않던 감정과 몸, 현실의 문제를 근본에서부터 바꾸어 나가는 공부입니다.',
+    icon: RefreshCw,
   },
 ]
 
@@ -144,8 +144,7 @@ const About = () => {
               className="font-serif text-lg md:text-[1.35rem] text-main-text leading-[1.85] tracking-tight"
               style={{ textWrap: 'balance' }}
             >
-              자비심선원은 구로자비부처님께서 내려주신 마음법을 배우고 실천하는 곳입니다.
-              부처님의 가르침을 바탕으로 내 마음을 이해하고, 나의 삶을 바르게 가꾸어가는 공부를 함께합니다.
+              자비심선원은 구로자비부처님의 마음법으로 마음과 현실의 문제를 풀며, 내 삶의 주인공으로 서는 곳입니다.
             </p>
           </motion.div>
         </section>
@@ -251,8 +250,27 @@ const About = () => {
           </div>
         </section>
 
+        {/* Buddha Quote — Quiet Centered Pause */}
+        <section className="max-w-3xl mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-4 md:pb-6 text-center">
+          <motion.figure {...revealProps}>
+            <span
+              aria-hidden="true"
+              className="block w-10 h-px mx-auto mb-8 bg-[#CBB48A]"
+            />
+            <blockquote
+              className="font-serif font-semibold text-main-text tracking-tight leading-snug"
+              style={{ fontSize: 'clamp(1.5rem, 3.2vw, 2.25rem)' }}
+            >
+              “내가 없으면 이 세상도 없다.”
+            </blockquote>
+            <figcaption className="mt-5 font-serif text-sm md:text-[15px] tracking-[0.18em] text-main-pointDeep">
+              — 구로자비부처님
+            </figcaption>
+          </motion.figure>
+        </section>
+
         {/* Closing Folio — Matching Aligned Container */}
-        <section className="max-w-5xl mx-auto px-6 md:px-10 py-14 md:py-24">
+        <section className="max-w-5xl mx-auto px-6 md:px-10 pt-12 md:pt-16 pb-14 md:pb-24">
           <motion.div
             {...revealProps}
             className="pt-10 border-t border-[#CBB48A]/65 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10"

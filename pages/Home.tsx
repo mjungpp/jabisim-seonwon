@@ -66,7 +66,7 @@ const Home = () => {
                 className="w-10 h-px bg-main-pointDeep/55 hidden sm:block"
               />
               <p className="font-serif text-[#6B574B] text-base md:text-xl font-medium tracking-wide break-keep">
-                마음법과 연결되는 순간,{' '}
+                부처님의 마음법과 연결되는 순간,{' '}
                 <span className="text-main-pointDeep font-semibold">
                   미래가 새롭게 열린다
                 </span>
